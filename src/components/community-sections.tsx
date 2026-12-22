@@ -36,19 +36,20 @@ export function CommunityVisit() {
   return <section className="shell visit-section" id="visite" aria-labelledby="visit-heading">
     <h2 id="visit-heading" className="display section-title">Venha praticar conosco</h2>
     <p className="visit-intro">O templo está de portas abertas a quem deseja conhecer o Zen Budismo. Sua participação não está condicionada a uma contribuição financeira.</p>
-    <div className="visit-grid">
-      <article className="visit-card">
-        <Clock size={28} strokeWidth={1.6} aria-hidden="true"/>
-        <h3 className="display text-3xl">Horários de funcionamento</h3>
-        {community.schedule.length ? <dl className="schedule-list">{community.schedule.map((slot,index)=><div key={index}><dt>{slot.day}{slot.activity && <span>{slot.activity}</span>}</dt><dd>{slot.time}</dd></div>)}</dl> : <p>Consulte a comunidade para saber os próximos horários de prática e visitação.</p>}
-      </article>
-      <article className="visit-card">
-        <MapPin size={28} strokeWidth={1.6} aria-hidden="true"/>
-        <h3 className="display text-3xl">Localização</h3>
-        {community.address ? <address>{community.address}</address> : <p>Goiânia, Goiás. Entre em contato para confirmar o endereço do templo.</p>}
-        {community.mapUrl && <a className="card-link" href={community.mapUrl} target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight size={18} aria-hidden="true"/></a>}
-      </article>
+    <div className="schedule-heading"><Clock size={23} strokeWidth={1.6} aria-hidden="true"/><h3 className="display text-3xl">Agenda semanal de prática</h3></div>
+    <div className="weekly-grid">
+      {community.schedule.map(group=><article key={group.title} className={group.beginner ? "weekly-card weekly-beginner" : "weekly-card"}>
+        <p className="weekly-day">{group.day}</p>
+        <h4 className="display weekly-title">{group.title}</h4>
+        <dl className="weekly-times">{group.sessions.map(session=><div key={session.time}><dt>{session.time}</dt><dd>{session.activity}</dd></div>)}</dl>
+        {group.detail && <p className="weekly-detail">{group.detail}</p>}
+      </article>)}
     </div>
+    <article className="visit-card visit-location">
+      <MapPin size={28} strokeWidth={1.6} aria-hidden="true"/>
+      <div><h3 className="display text-3xl">Localização</h3><address className="mt-2">{community.address}</address></div>
+      <a className="cta" href={community.mapUrl} target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight size={18} aria-hidden="true"/></a>
+    </article>
     {contact && <a href={contact} className="cta mt-6">Planejar minha visita <ArrowUpRight size={19} aria-hidden="true"/></a>}
   </section>;
 }

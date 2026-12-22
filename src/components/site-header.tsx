@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-const links = [{href:"/comunidade",label:"A comunidade"},{href:"/loja",label:"Loja"},{href:"/dana",label:"Dāna"},{href:"/associados",label:"Área dos associados"}];
+const links = [{href:"/comunidade",label:"A comunidade"},{href:"/#visite",label:"Horários e localização"},{href:"/loja",label:"Loja"},{href:"/dana",label:"Dāna"},{href:"/associados",label:"Área dos associados"}];
 export function SiteHeader() {
   return <header className="site-header"><div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-6">
     <Link href="/" className="brand-link" aria-label="Zen Budismo Goiás — início">

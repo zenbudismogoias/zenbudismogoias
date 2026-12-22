@@ -85,3 +85,22 @@ body { font-family:Arial,Helvetica,sans-serif; }
 .schedule-list dd { font-variant-numeric:tabular-nums; text-align:right; }
 @media(max-width:700px){.history-section,.visit-grid {grid-template-columns:1fr;} .gallery-grid {grid-template-columns:1fr 1fr;} .history-milestone {grid-template-columns:1fr;gap:.5rem;}}
 @media(max-width:460px){.gallery-grid{grid-template-columns:1fr;}}
+
+
+/* Editorial schedule, inspired by the Sangha's own weekly practice announcements. */
+.schedule-heading { display:flex; align-items:center; gap:.75rem; margin:2rem 0 1rem; }
+.schedule-heading svg { color:var(--accent); }
+.weekly-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.weekly-card { display:flex; flex-direction:column; gap:.8rem; padding:clamp(1.35rem,2.6vw,2rem); border:1px solid #dedbd4; background:#f9f7f1; border-radius:17px; min-width:0; }
+.weekly-day { color:var(--accent); font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:1.18rem; }
+.weekly-title { font-size:clamp(1.6rem,2.7vw,2.15rem); min-height:2.3em; }
+.weekly-times { display:flex; flex-direction:column; gap:.55rem; padding-top:.65rem; border-top:1px solid #dad7ce; }
+.weekly-times>div { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:.9rem; }
+.weekly-times dt { color:var(--accent); font-family:Georgia,"Times New Roman",serif; font-size:1.2rem; font-variant-numeric:tabular-nums; }
+.weekly-times dd { color:#343434; border-left:1px solid #c7c3b8; padding-left:.85rem; }
+.weekly-detail { color:var(--muted); font-size:.86rem; margin-top:auto; padding-top:.25rem; }
+.weekly-beginner { border-color:#b43b43; }
+.visit-location { display:grid; grid-template-columns:auto 1fr auto; align-items:center; margin-top:1rem; }
+.visit-location>svg { color:var(--accent); }
+@media(max-width:800px){.weekly-grid{grid-template-columns:1fr 1fr;} .weekly-beginner{grid-column:1/-1;} .weekly-title{min-height:0;}}
+@media(max-width:570px){.weekly-grid{grid-template-columns:1fr;} .weekly-beginner{grid-column:auto;} .visit-location{grid-template-columns:auto 1fr;} .visit-location .cta{grid-column:1/-1;}}
