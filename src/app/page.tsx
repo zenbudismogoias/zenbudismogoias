@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, HeartHandshake, ShoppingBag, UsersRound } from "lucide-react";
 import {Card, CardHeader, CardTitle, CardContent, CardFooter} from "@/components/ui/card";
@@ -18,8 +19,8 @@ export default function Home() {
         <Link href="/comunidade" className="cta">Conheça a comunidade <ArrowUpRight size={19} aria-hidden="true"/></Link>
       </div>
       <aside className="hero-quote" aria-label="No Buddha, no Dharma, na Sangha">
-        <div className="hero-circle" aria-hidden="true"/>
-        <p className="display quote-type">No Buddha,<br/>no Dharma,<br/>na Sangha.</p>
+        <Image src="/izg-logo.webp" alt="Símbolo do IZG: círculo de pincelada preto com selo Zen em vermelho" width={510} height={401} className="hero-symbol" priority unoptimized/>
+        <p className="display quote-type">No Buddha, no Dharma, na Sangha.</p>
         <div className="quote-rule" aria-hidden="true"/>
       </aside>
     </section>

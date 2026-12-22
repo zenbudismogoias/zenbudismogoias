@@ -21,7 +21,7 @@ export default function Dana() {
         <li>Com menor disponibilidade, ainda assim, consigo colaborar com a comunidade.</li>
       </ol>
     </section>
-    <section id="contribuicoes" className="scroll-mt-6 border-y border-[var(--line)] bg-[#eeefe6]">
+    <section id="contribuicoes" className="scroll-mt-6 border-y border-[var(--line)] bg-[var(--warm)]">
       <div className="shell py-14 md:py-20">
         <h2 className="display text-4xl md:text-5xl">Formas de contribuição</h2>
         <p className="mt-4 max-w-xl text-muted">Escolha a forma, o valor e a frequência de acordo com sua disponibilidade. Toda contribuição é voluntária.</p>
