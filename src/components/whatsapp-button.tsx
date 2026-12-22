@@ -1,0 +1,7 @@
+import { MessageCircle } from "lucide-react";
+import { whatsappLink } from "@/lib/institution";
+export function WhatsAppButton() {
+  const href=whatsappLink("Olá! Gostaria de saber mais sobre a comunidade Zen-Budista de Goiás.");
+  if (!href) return null;
+  return <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp (abre em nova aba)" className="fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[#176d48] px-4 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#105136] md:bottom-7 md:right-7"><MessageCircle size={23} aria-hidden="true"/><span>WhatsApp</span></a>;
+}

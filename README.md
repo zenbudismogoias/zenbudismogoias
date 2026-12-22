@@ -1,24 +1,28 @@
 # Zen Budismo Goiás
 
-Projeto de desenvolvimento próprio do site do Instituto Zen-Budista de Goiás (IZG), com área institucional e loja virtual.
+Projeto institucional do Instituto Zen-Budista de Goiás (IZG), com site próprio, loja virtual, apoio à Sangha e futuro painel administrativo.
 
-## Escopo inicial
+## Base técnica
+- Node.js 24, Next.js, React, TypeScript.
+- Tailwind CSS e Lucide.
+- Supabase/PostgreSQL, Supabase Auth e Zod.
+- Render (conta institucional).
 
-- Apresentação do Instituto e do templo
-- Programação de práticas e atividades
-- Loja virtual: catálogo, carrinho, checkout e acompanhamento de pedidos
-- Painel administrativo: produtos, estoque e pedidos
-- Página de contribuição voluntária à Sangha
+## Desenvolvimento local
+Execute npm ci e npm run dev. Abra http://localhost:3000. As páginas de apresentação funcionam sem banco conectado. Copie .env.example para .env.local apenas quando conectar o Supabase institucional. Nunca versione credenciais reais.
 
-## Arquitetura proposta
+Validação: npm run lint, npm run typecheck, npm run build.
+Produção: npm start.
 
-- Aplicação web: Next.js e TypeScript
-- Banco de dados e autenticação: PostgreSQL/Supabase
-- Hospedagem: Render
-- Pagamentos e frete: a definir após testes e validação institucional
+No Render, usar serviço Node.js, build npm ci --include=dev && npm run build, start npm start e health check /api/health. O domínio definitivo será configurado após liberação do Registro.br. A indexação permanece desabilitada até revisão.
 
-## Ambientes
+## Estado da entrega
+Navegação e visual iniciais, páginas preliminares e configuração de acesso ao Supabase sem credenciais. Loja e doações ainda não processam transações. Nenhuma migração aplicada ou serviço Render criado nesta fase.
 
-O desenvolvimento começa em ambiente de testes. A publicação no domínio `zenbudismogoias.org.br` dependerá do registro do domínio, das configurações de produção e da revisão de segurança.
+Veja [a arquitetura](docs/arquitetura.md) para os próximos módulos e plano de dados.
 
-Não inclua chaves de API, credenciais, dados de clientes ou dados financeiros no repositório. Use variáveis de ambiente e mantenha as configurações de produção separadas.
+## WhatsApp, Dāna e pagamentos
+Botão de WhatsApp compartilhado no layout, com número institucional confirmado. A página Dāna inclui o conteúdo e os dados de contribuição fornecidos pela comunidade, com Pix copiável e contato para boletos e contribuição mensal.
+O SDK Mercado Pago já foi instalado e há um adaptador interno Checkout Pro pela API de Orders, restrito a teste. Não foi conectado a uma conta, não há checkout público nem webhook ativo. Configure chaves privadas somente quando o ambiente institucional de teste estiver preparado.
+
+Os dados de contato e contribuição são configurados em variáveis IZG_* no ambiente, e não registrados no código público. O botão global de WhatsApp é exibido quando IZG_WHATSAPP_NUMBER está configurado no formato internacional, com 55 + DDD + número.
