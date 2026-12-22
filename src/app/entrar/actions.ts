@@ -18,6 +18,7 @@ export async function register(form:FormData) {
   const parsed=credentials.safeParse({email:form.get("email"),password:form.get("password")});
   if(!parsed.success) redirect("/entrar?status=invalid");
   const site=process.env.NEXT_PUBLIC_SITE_URL;
+  if(process.env.IZG_REGISTRATION_ENABLED!=="true" && parsed.data.email.toLowerCase()!==process.env.IZG_ADMIN_SETUP_EMAIL?.toLowerCase()) redirect("/entrar?status=registration");
   if(!site) redirect("/entrar?status=config");
   const db=await createServerSupabase();
   const {error}=await db.auth.signUp({...parsed.data, options:{emailRedirectTo:new URL("/auth/confirm",site).href}});

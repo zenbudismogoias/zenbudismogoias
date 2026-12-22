@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
+import {getSiteContent} from "@/lib/site-content";
 import { CopyPix } from "@/components/copy-pix";
 import { institution, contactLink, whatsappLink, displayedPhone } from "@/lib/institution";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {title:"Dāna — Generosidade e Partilha"};
 const monthlyMessage="Olá! Gostaria de ser um(a) contribuinte mensal da comunidade.";
 const paymentMessage="Olá! Gostaria de saber mais sobre as formas de contribuição para o Templo Yūkō-Ji.";
-export default function Dana() {
+export default async function Dana() {
+  const {texts}=await getSiteContent();
   return <>
     <section className="shell max-w-4xl py-16 md:py-24">
-      <p className="kicker mb-4">Templo Yūkō-Ji</p>
-      <h1 className="display text-5xl md:text-7xl">Dāna <span className="block mt-2 text-3xl md:text-4xl">Generosidade e partilha</span></h1>
+      <p className="kicker mb-4">{texts.templeName}</p>
+      <h1 className="display text-5xl md:text-7xl">{texts.danaTitle} <span className="block mt-2 text-3xl md:text-4xl">{texts.danaSubtitle}</span></h1>
       <div className="mt-10 max-w-3xl space-y-5 text-lg leading-relaxed">
-        <p>Desde os tempos de Shakyamuni <strong>Buddha</strong>, encontrar o <strong>Dharma</strong> (os ensinamentos) e a prática depende da generosidade de pessoas que se esforçam no amparo aos templos e à <strong>Sangha</strong> (a comunidade), para que possam coexistir de forma adequada.</p>
-        <p>Cada momento da nossa existência apoia-se na perfeição de <strong>Dāna</strong>, a generosidade, de tudo e todos que nos rodeiam e nos antecederam. Por isso, nos ensinamentos do Buddha, ela é a primeira na lista das Perfeições, as <strong>Paramitas</strong>: <em>Generosidade, Ética, Paciência, Perseverança, Concentração e Sabedoria.</em></p>
-        <p>O equilíbrio da partilha leva em conta <strong>as necessidades do Templo e de quem nele participa.</strong> Compreendo que ele <em>existe também por minha causa e que todos os seres que sofrem podem aqui buscar refúgio e se beneficiar.</em></p>
+        <p>{texts.danaParagraph1}</p>
+        <p>{texts.danaParagraph2}</p>
+        <p>{texts.danaParagraph3}</p>
       </div>
       <ol className="mt-9 list-decimal space-y-4 border-l-2 border-forest bg-[var(--warm)] py-7 pl-12 pr-7 text-lg">
-        <li>Ofereço porque deixa o meu coração alegre.</li>
-        <li>Com maior disponibilidade, ofereço recursos em apoio às atividades do Templo, que possibilitam a participação de outras pessoas com menor margem.</li>
-        <li>Com menor disponibilidade, ainda assim, consigo colaborar com a comunidade.</li>
+        <li>{texts.danaShare1}</li><li>{texts.danaShare2}</li><li>{texts.danaShare3}</li>
       </ol>
     </section>
     <section id="contribuicoes" className="scroll-mt-6 border-y border-[var(--line)] bg-[var(--warm)]">
@@ -57,7 +57,7 @@ export default function Dana() {
     <section className="shell max-w-4xl py-12 md:py-16">
       <p>Se esta sugestão de colaboração não for adequada à sua situação, entre em contato pelo nosso {whatsappLink(paymentMessage) ? <a className="text-link" href={whatsappLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">WhatsApp {displayedPhone()}</a> : "canal de atendimento"}{institution.email && <> ou pelo e-mail <a className="text-link break-all" href={"mailto:"+institution.email}>{institution.email}</a></>}.</p>
       <p className="mt-4 text-muted">É possível cancelar sua contribuição mensal a qualquer momento, bastando enviar uma notificação para o e-mail {institution.email ? <a className="text-link break-all" href={"mailto:"+institution.email}>{institution.email}</a> : "institucional"}.</p>
-      <p className="display mt-8 text-3xl">Sua contribuição sustentará o Instituto Zen-Budista de Goiás – IZG e o Templo Yūkō-Ji.</p>
+      <p className="display mt-8 text-3xl">{texts.danaClosing}</p>
     </section>
   </>;
 }
