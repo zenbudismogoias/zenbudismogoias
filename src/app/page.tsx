@@ -1,26 +1,37 @@
 import Link from "next/link";
+import { ArrowUpRight, HeartHandshake, ShoppingBag, UsersRound } from "lucide-react";
+import {Card, CardHeader, CardTitle, CardContent, CardFooter} from "@/components/ui/card";
+
+const areas = [
+  {href:"/loja",title:"Loja da Sangha",description:"Conheça os produtos que apoiarão a manutenção do templo.",action:"Visitar a loja",Icon:ShoppingBag,style:"card-shop"},
+  {href:"/dana",title:"Dāna",description:"Generosidade e partilha. Ajude a sustentar a prática e o espaço que acolhe a comunidade.",action:"Apoiar o templo",Icon:HeartHandshake,style:"card-dana"},
+  {href:"/associados",title:"Área dos associados",description:"Um espaço para acompanhar seu vínculo com o Instituto e manter seu cadastro atualizado.",action:"Acessar minha área",Icon:UsersRound,style:"card-member"},
+] as const;
+
 export default function Home() {
   return <>
-    <section className="shell grid gap-12 py-16 md:grid-cols-[1.5fr_1fr] md:items-center md:py-28">
-      <div><p className="kicker mb-5">Soto Zen · Goiânia</p>
-        <h1 className="display text-6xl md:text-8xl">Templo<br/>Yūkō-Ji</h1>
-        <p className="mt-6 max-w-lg text-lg text-muted">Um caminho de prática em comunidade. Conheça o Instituto Zen-Budista de Goiás, um espaço dedicado ao cultivo da prática e à vida da Sangha.</p>
-        <Link href="/comunidade" className="cta mt-8">Conheça a comunidade <span aria-hidden="true">→</span></Link>
+    <section className="shell home-hero">
+      <div className="hero-copy">
+        <p className="hero-location">Soto Zen em Goiânia</p>
+        <h1 className="display hero-title">Templo<br/>Yūkō-Ji</h1>
+        <p className="hero-description">Um lugar de prática, presença e convivência. Conheça o Instituto Zen-Budista de Goiás e a nossa Sangha.</p>
+        <Link href="/comunidade" className="cta">Conheça a comunidade <ArrowUpRight size={19} aria-hidden="true"/></Link>
       </div>
-      <aside className="flex min-h-72 flex-col justify-end border border-[var(--line)] bg-[var(--warm)] p-8 md:min-h-96 md:p-10">
-        <p className="display max-w-md text-4xl md:text-5xl">No Buddha,<br/>no Dharma,<br/>na Sangha.</p>
-        <div className="mt-8 w-14 border-t border-forest"/>
+      <aside className="hero-quote" aria-label="No Buddha, no Dharma, na Sangha">
+        <div className="hero-circle" aria-hidden="true"/>
+        <p className="display quote-type">No Buddha,<br/>no Dharma,<br/>na Sangha.</p>
+        <div className="quote-rule" aria-hidden="true"/>
       </aside>
     </section>
-    <section aria-label="Conheça e participe" className="border-y border-[var(--line)]"><div className="shell grid md:grid-cols-2">
-      <article className="py-10 md:border-r md:border-[var(--line)] md:pr-12">
-        <h2 className="display text-4xl">Loja da Sangha</h2><p className="mt-3 max-w-md text-muted">O espaço de produtos da comunidade está em preparação.</p>
-        <Link className="text-link mt-5 inline-block" href="/loja">Acessar a loja →</Link>
-      </article>
-      <article className="border-t border-[var(--line)] py-10 md:border-t-0 md:pl-12">
-        <h2 className="display text-4xl">Sustentar a prática</h2><p className="mt-3 max-w-md text-muted">A contribuição voluntária ajuda a manter vivo o espaço de prática e a vida comunitária.</p>
-        <Link className="text-link mt-5 inline-block" href="/dana">Como contribuir →</Link>
-      </article>
-    </div></section>
+    <section className="shell home-areas" aria-labelledby="home-areas-title">
+      <h2 id="home-areas-title" className="display section-title">Faça parte da comunidade.</h2>
+      <div className="home-card-grid">
+        {areas.map(({href,title,description,action,Icon,style})=><Card key={href} className={`feature-card ${style}`}>
+          <CardHeader><Icon className="feature-icon" size={28} strokeWidth={1.65} aria-hidden="true"/><CardTitle>{title}</CardTitle></CardHeader>
+          <CardContent><p>{description}</p></CardContent>
+          <CardFooter><Link className="card-link" href={href}>{action}<ArrowUpRight size={19} aria-hidden="true"/></Link></CardFooter>
+        </Card>)}
+      </div>
+    </section>
   </>;
 }
