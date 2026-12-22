@@ -48,3 +48,12 @@ A base não está pronta para vender ou receber pagamentos. Não há catálogo f
 - Conta e credenciais de teste do IZG devem ser configuradas por variáveis de ambiente privadas; nenhuma chave no GitHub.
 - Próximos passos: persistência e autenticação dos pedidos, retorno do checkout, validação da assinatura do webhook, conciliação com consulta à API, testes de sandbox, revisão de segurança e ativação de produção.
 - A compra na loja e doações são fluxos distintos; o adaptador não cria doações ou cobranças recorrentes automaticamente.
+
+## Portal integrado dos associados
+- Cadastro e login Supabase Auth, confirmação de e-mail, sessão SSR.
+- Cadastro pessoal mínimo: nome e telefone opcional. Conta criada não equivale a associação aprovada.
+- RLS separa perfil próprio, equipe autorizada e visitantes. Status de associação não é editável pelo próprio usuário.
+- Administradores definidos separadamente por ID Auth, nunca por email ou metadados autodeclarados.
+- Fases futuras: validação de associação pela equipe, grupos/atividades, inscrições, comunicações, histórico de contribuições (privado), importação autorizada do sistema anterior, relatórios e política de privacidade.
+- Loja: categorias, produtos, SKUs, preço em centavos, peso e saldo, ajustes de estoque com motivo e autor. Alterações de saldo são atômicas e registradas em histórico. O checkout não está ativo.
+- Não importar dados de membros religiosos sem definir finalidade, permissões, consentimento/base legal aplicável, segurança e procedimento de migração.

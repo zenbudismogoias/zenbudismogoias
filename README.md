@@ -26,3 +26,6 @@ Botão de WhatsApp compartilhado no layout, com número institucional confirmado
 O SDK Mercado Pago já foi instalado e há um adaptador interno Checkout Pro pela API de Orders, restrito a teste. Não foi conectado a uma conta, não há checkout público nem webhook ativo. Configure chaves privadas somente quando o ambiente institucional de teste estiver preparado.
 
 Os dados de contato e contribuição são configurados em variáveis IZG_* no ambiente, e não registrados no código público. O botão global de WhatsApp é exibido quando IZG_WHATSAPP_NUMBER está configurado no formato internacional, com 55 + DDD + número.
+
+## Portal e gestão inicial
+Rotas /entrar, /associados e /admin. O acesso depende de Supabase institucional configurado e confirmação de e-mail. A administração exige cadastro explícito na tabela izg_admins, feito por responsável autorizado; ninguém ganha acesso administrativo por registrar sua conta. A migração contém tabelas e RLS do catálogo, estoque e perfil de associados. Ainda faltam configurar credenciais no Render, administrador inicial, fluxo de recuperação de senha, validação de associação, testes com contas de teste e checkout.
