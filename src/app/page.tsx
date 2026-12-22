@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CommunityHistory, CommunityGallery, CommunityVisit } from "@/components/community-sections";
 import Link from "next/link";
 import { ArrowUpRight, HeartHandshake, ShoppingBag, UsersRound } from "lucide-react";
 import {Card, CardHeader, CardTitle, CardContent, CardFooter} from "@/components/ui/card";
@@ -15,8 +16,8 @@ export default function Home() {
       <div className="hero-copy">
         <p className="hero-location">Soto Zen em Goiânia</p>
         <h1 className="display hero-title">Templo<br/>Yūkō-Ji</h1>
-        <p className="hero-description">Um lugar de prática, presença e convivência. Conheça o Instituto Zen-Budista de Goiás e a nossa Sangha.</p>
-        <Link href="/comunidade" className="cta">Conheça a comunidade <ArrowUpRight size={19} aria-hidden="true"/></Link>
+        <p className="hero-description">Instituto Zen-Budista de Goiás. Um espaço aberto a todas as pessoas que desejam conhecer e vivenciar a prática do Soto Zen.</p>
+        <Link href="#historia" className="cta">Conheça nossa história <ArrowUpRight size={19} aria-hidden="true"/></Link>
       </div>
       <aside className="hero-quote" aria-label="No Buddha, no Dharma, na Sangha">
         <Image src="/izg-logo.webp" alt="Símbolo do IZG: círculo de pincelada preto com selo Zen em vermelho" width={510} height={401} className="hero-symbol" priority unoptimized/>
@@ -24,6 +25,9 @@ export default function Home() {
         <div className="quote-rule" aria-hidden="true"/>
       </aside>
     </section>
+    <CommunityHistory/>
+    <CommunityGallery/>
+    <CommunityVisit/>
     <section className="shell home-areas" aria-labelledby="home-areas-title">
       <h2 id="home-areas-title" className="display section-title">Faça parte da comunidade.</h2>
       <div className="home-card-grid">

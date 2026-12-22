@@ -61,3 +61,27 @@ body { font-family:Arial,Helvetica,sans-serif; }
 @media(prefers-reduced-motion:reduce){ .cta,.feature-card { transition:none; } .cta:hover,.feature-card:hover,.feature-card:focus-within { transform:none; } }
 
 @media(max-width:600px){.brand-symbol{width:53px;height:42px;} .hero-symbol{width:min(100%,265px);}.hero-quote{gap:1rem;}}
+
+.history-section { display:grid; grid-template-columns: .9fr 1.3fr; align-items:start; gap:clamp(2rem,6vw,6rem); padding-block:clamp(2.75rem,6vw,5rem); border-top:1px solid var(--line); }
+.history-title .section-title { margin-bottom:1rem; }
+.history-lead { color:var(--muted); max-width:18rem; font-size:1.1rem; }
+.history-copy { display:grid; gap:1.6rem; font-size:1.06rem; line-height:1.75; }
+.history-milestone { display:grid; grid-template-columns:auto 1fr; gap:1.25rem; align-items:start; border-left:2px solid var(--accent); background:#f0f0f0; padding:1.35rem; border-radius:0 16px 16px 0; }
+.milestone-year { color:var(--accent); font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.gallery-section { padding-block:clamp(2.5rem,5vw,4.5rem); background:#171717; color:#fafafa; }
+.gallery-empty { display:grid; justify-items:center; align-content:center; gap:1rem; min-height:260px; border:1px dashed #777; border-radius:18px; padding:2rem; color:#ddd; text-align:center; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; }
+.gallery-image { overflow:hidden; border-radius:12px; background:#242424; }
+.gallery-image img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.gallery-image figcaption { padding:.8rem; color:#eee; }
+.visit-section { padding-block:clamp(2.75rem,6vw,5rem); }
+.visit-intro { color:var(--muted); max-width:43rem; margin-bottom:1.6rem; }
+.visit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.visit-card { display:flex; flex-direction:column; align-items:flex-start; gap:1rem; background:#fff; border:1px solid var(--line); border-radius:18px; padding:clamp(1.3rem,3vw,2rem); }
+.visit-card p,.visit-card address { color:var(--muted); font-style:normal; }
+.schedule-list { width:100%; }
+.schedule-list > div { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding:.7rem 0; }
+.schedule-list dt span { display:block; color:var(--muted); font-size:.9rem; font-weight:400; }
+.schedule-list dd { font-variant-numeric:tabular-nums; text-align:right; }
+@media(max-width:700px){.history-section,.visit-grid {grid-template-columns:1fr;} .gallery-grid {grid-template-columns:1fr 1fr;} .history-milestone {grid-template-columns:1fr;gap:.5rem;}}
+@media(max-width:460px){.gallery-grid{grid-template-columns:1fr;}}
