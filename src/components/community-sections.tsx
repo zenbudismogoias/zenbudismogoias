@@ -11,10 +11,10 @@ export async function CommunityHistory() {
       <p className="history-lead">{texts.historyLead}</p>
     </div>
     <div className="history-copy">
-      <p className="whitespace-pre-line">{texts.introduction}</p>
+      {texts.introduction.split(/\n\s*\n/).map((paragraph,index)=><p key={index} className="whitespace-pre-line">{paragraph}</p>)}
       <div className="history-milestone">
         <span className="milestone-year">{texts.milestoneYear}</span>
-        <div><h3 className="display text-3xl">{texts.milestoneTitle}</h3><p className="mt-3">{texts.milestone}</p></div>
+        <div><h3 className="display milestone-title">{texts.milestoneTitle}</h3><p className="milestone-copy">{texts.milestone}</p></div>
       </div>
       <p>{texts.invitation}</p>
     </div>
@@ -24,7 +24,7 @@ export async function CommunityHistory() {
 export async function CommunityGallery() {
   const {texts,media}=await getSiteContent();
   const photos=media.filter(m=>m.kind==="gallery");
-  return <section className="gallery-section" id="galeria" aria-labelledby="gallery-heading">
+  return <section className={photos.length ? "gallery-section" : "gallery-section gallery-is-empty"} id="galeria" aria-labelledby="gallery-heading">
     <div className="shell">
       <h2 id="gallery-heading" className="display section-title">{texts.galleryHeading}</h2>
       {photos.length ? <div className="gallery-grid">

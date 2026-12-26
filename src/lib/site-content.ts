@@ -11,7 +11,7 @@ export const defaults = {
   heroDescription:"Instituto Zen-Budista de Goiás. Um espaço aberto a todas as pessoas que desejam conhecer e vivenciar a prática do Soto Zen.",
   heroButton:"Conheça nossa história", quote:"No Buddha, no Dharma, na Sangha.",
   historyHeading:"Nossa história", historyLead:"Um caminho construído em comunidade.",
-  introduction:community.introduction, milestoneYear:"2025", milestoneTitle:"Templo Yūkō-Ji", milestone:community.milestone, invitation:community.invitation,
+  introduction:community.introduction, milestoneYear:"2026", milestoneTitle:"Templo Yūkō-Ji", milestone:community.milestone, invitation:community.invitation,
   galleryHeading:"Nossa Sangha em imagens", galleryEmpty:"Em breve, registros da prática e da vida em comunidade.",
   visitHeading:"Venha praticar conosco", visitIntro:"O templo está de portas abertas a quem deseja conhecer o Zen Budismo. Sua participação não está condicionada a uma contribuição financeira.",
   scheduleHeading:"Agenda semanal de prática", address:community.address, mapUrl:community.mapUrl,

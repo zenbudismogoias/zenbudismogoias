@@ -15,22 +15,21 @@ export default async function Home() {
 ] as const;
 
   return <>
-    <section className="shell home-hero">
+    <section className="hero-band"><div className="shell home-hero">
       <div className="hero-copy">
         <p className="hero-location">{texts.heroLocation}</p>
         <h1 className="display hero-title">{texts.templeName.startsWith("Templo ") ? <>Templo<br/>{texts.templeName.slice(7)}</> : texts.templeName}</h1>
         <p className="hero-description">{texts.heroDescription}</p>
         <Link href="#historia" className="cta">{texts.heroButton} <ArrowUpRight size={19} aria-hidden="true"/></Link>
       </div>
-      <aside className="hero-quote" aria-label="No Buddha, no Dharma, na Sangha">
+      <aside className="hero-quote">
         <Image src={logo} alt="Símbolo do IZG: círculo de pincelada preto com selo Zen em vermelho" width={510} height={401} className="hero-symbol" priority unoptimized/>
         <p className="display quote-type">{texts.quote}</p>
-        <div className="quote-rule" aria-hidden="true"/>
       </aside>
-    </section>
+    </div></section>
     <CommunityHistory/>
-    <CommunityGallery/>
     <CommunityVisit/>
+    <CommunityGallery/>
     <section className="shell home-areas" aria-labelledby="home-areas-title">
       <h2 id="home-areas-title" className="display section-title">{texts.areasHeading}</h2>
       <div className="home-card-grid">
