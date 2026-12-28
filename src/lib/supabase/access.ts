@@ -2,6 +2,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "./server";
 
+import {internalTestAccess} from "@/lib/test-access";
 export function isConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 }
@@ -14,6 +15,7 @@ export async function requireIdentity() {
 }
 export async function requireMember() {
   const context=await requireIdentity();
+  if(internalTestAccess()) await context.db.rpc("bootstrap_test_admin");
   const {data,error}=await context.db.rpc("legal_ready");
   if(error||data!==true)redirect("/ingresso");
   return context;

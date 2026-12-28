@@ -16,3 +16,6 @@ Para validar localmente no VS Code:
 2. Abrir http://127.0.0.1:3001/legal/privacidade e demais páginas. Não cadastrar dados reais.
 3. Executar npm.cmd run check e npm.cmd run test:smoke localmente (sem Actions).
 4. Para opt-out da telemetria da CLI Next.js: no PowerShell, $env:NEXT_TELEMETRY_DISABLED="1" antes de executar comandos.
+
+### Exceção temporária de desenvolvimento
+Apenas a conta institucional previamente autorizada no Supabase de homologação pode ingressar sem documentos, após confirmação do e-mail. A migração cria a lista interna vazia; a autorização é configurada separadamente somente no banco de testes. Não há aceite retroativo nem abertura de cadastros públicos. Antes de testar com associados reais, desabilitar a exceção (`update izg_private.test_access set enabled=false;` no banco de homologação), revisar funções e aprovar documentos. A produção permanece sem exceção.

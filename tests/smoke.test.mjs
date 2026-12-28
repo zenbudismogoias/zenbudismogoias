@@ -198,3 +198,14 @@ test("payload fictício de cartão não aparece na resposta nem logs com checkou
  const res=await request("/api/loja/checkout",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"cardNumber="+marker+"&cvv=000"});
  assert.equal(res.status,503);assert.doesNotMatch(await res.text(),new RegExp(marker));assert.doesNotMatch(logs,new RegExp(marker));
 });
+
+test("modo de primeiro acesso interno nunca libera produção",async()=>{
+ const {internalTestAccess}=await import("../src/lib/test-access.ts");
+ const testDb="https://hvqrefmnfnxpyypljeat.supabase.co";
+ const local={NODE_ENV:"development",NEXT_PUBLIC_SITE_URL:"http://127.0.0.1:3001",NEXT_PUBLIC_SUPABASE_URL:testDb};
+ assert.equal(internalTestAccess(local),true);
+ assert.equal(internalTestAccess({...local,NODE_ENV:"production"}),false);
+ assert.equal(internalTestAccess({...local,NEXT_PUBLIC_SUPABASE_URL:"https://yyilycwcfygzhfxzrjnr.supabase.co"}),false);
+ assert.equal(internalTestAccess({...local,NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias-previa.onrender.com",NODE_ENV:"production"}),true);
+ assert.equal(internalTestAccess({...local,NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias.org.br"}),false);
+});
