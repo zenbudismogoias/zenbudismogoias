@@ -209,3 +209,8 @@ test("modo de primeiro acesso interno nunca libera produção",async()=>{
  assert.equal(internalTestAccess({...local,NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias-previa.onrender.com",NODE_ENV:"production"}),true);
  assert.equal(internalTestAccess({...local,NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias.org.br"}),false);
 });
+
+test("nome do templo ocupa duas linhas sem separar Yūkō-Ji",async()=>{
+ const html=await (await request("/")).text();
+ assert.match(html,/<h1 class="display community-hero-title community-hero-title--split"><span>Templo<\/span>\s*<br\s*\/?><span>Yūkō-Ji<\/span><\/h1>/);
+});

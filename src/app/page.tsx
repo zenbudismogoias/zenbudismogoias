@@ -8,6 +8,7 @@ import { getSiteContent } from "@/lib/site-content";
 
 export default async function Home() {
   const {texts,heroPhoto}=await getSiteContent();
+  const templeTitle = texts.templeName.trim().match(/^(Templo)\s+(Yūkō-Ji)$/iu);
   const areas = [
   {href:"/dana",title:texts.danaTitle,description:texts.danaDescription,action:texts.danaButton,Icon:HeartHandshake,style:"card-dana"},
   {href:"/loja",title:texts.shopTitle,description:texts.shopDescription,action:texts.shopButton,Icon:ShoppingBag,style:"card-shop"},
@@ -18,7 +19,7 @@ export default async function Home() {
     <section className="community-hero"><div className={`shell community-hero-inner ${heroPhoto ? "with-photo" : ""}`}>
       <div className="community-hero-copy">
         <p className="hero-location">{texts.heroLocation}</p>
-        <h1 className="display community-hero-title">{texts.templeName}</h1>
+        <h1 className={`display community-hero-title${templeTitle ? " community-hero-title--split" : ""}`}>{templeTitle ? <><span>{templeTitle[1]}</span>{" "}<br/><span>{templeTitle[2]}</span></> : texts.templeName}</h1>
         <p className="community-hero-description">{texts.heroDescription}</p>
         <div className="hero-actions">
           <Link href="#visite" className="cta">{texts.visitHeading}<ArrowUpRight size={19} aria-hidden="true"/></Link>
