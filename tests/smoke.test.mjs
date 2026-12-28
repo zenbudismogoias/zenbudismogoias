@@ -214,3 +214,14 @@ test("nome do templo ocupa duas linhas sem separar Yūkō-Ji",async()=>{
  const html=await (await request("/")).text();
  assert.match(html,/<h1 class="display community-hero-title community-hero-title--split"><span>Templo<\/span>\s*<br\s*\/?><span>Yūkō-Ji<\/span><\/h1>/);
 });
+
+
+test("catálogo demonstrativo só é habilitado localmente ou na homologação autorizada",async()=>{
+ const {demoCatalogEnabled}=await import("../src/lib/test-access.ts");
+ const preview={NODE_ENV:"production",IZG_DEMO_CATALOG_ENABLED:"true",NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias-previa.onrender.com",NEXT_PUBLIC_SUPABASE_URL:"https://hvqrefmnfnxpyypljeat.supabase.co"};
+ assert.equal(demoCatalogEnabled(preview),true);
+ assert.equal(demoCatalogEnabled({...preview,IZG_DEMO_CATALOG_ENABLED:"false"}),false);
+ assert.equal(demoCatalogEnabled({...preview,NEXT_PUBLIC_SITE_URL:"https://zenbudismogoias.org.br"}),false);
+ assert.equal(demoCatalogEnabled({...preview,NEXT_PUBLIC_SUPABASE_URL:"https://outro-projeto.supabase.co"}),false);
+ assert.equal(demoCatalogEnabled({...preview,NODE_ENV:"development",NEXT_PUBLIC_SITE_URL:"http://localhost:3001",NEXT_PUBLIC_SUPABASE_URL:""}),true);
+});

@@ -6,3 +6,9 @@ export function internalTestAccess(env:Record<string,string|undefined>=process.e
  const site=env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/,"");
  return site===PREVIEW || (env.NODE_ENV==="development" && (site==="http://127.0.0.1:3001"||site==="http://localhost:3001"));
 }
+
+// Demo is opt-in; a hosted build may show it only on the IZG preview and test database.
+export function demoCatalogEnabled(env:Record<string,string|undefined>=process.env){
+ if(env.IZG_DEMO_CATALOG_ENABLED!=="true") return false;
+ return env.NODE_ENV==="development" || (env.NODE_ENV==="production" && internalTestAccess(env));
+}

@@ -11,7 +11,7 @@
 - Próximos módulos: carrinho, pedido, reserva de estoque com expiração, endereço/entrega, pagamento e status de pedido independentes, conciliação, cancelamento e devolução. O servidor calcula preços e disponibilidade. Não confiar em valores do navegador.
 - Cora e Mercado Pago aguardam autorização institucional. Preferir checkout hospedado/tokenizado do provedor; nunca armazenar número de cartão ou CVV. Webhooks verificados, idempotentes e auditados; nenhum pagamento real em homologação.
 - Pix: somente QR e copia/cola emitidos ou confirmados pelo banco para o mesmo recebedor. Não inventar o código. Valores e frequência de doação voluntários.
-- Catálogo demo: definir IZG_DEMO_CATALOG_ENABLED=true em .env.local e executar npm run dev. Só funciona com NODE_ENV=development; não escreve no banco.
+- Catálogo demo: definir IZG_DEMO_CATALOG_ENABLED=true em .env.local e executar npm run dev. Também pode ser habilitado no Render de homologação do IZG (URL e banco de teste verificados); não escreve no banco nem cobra.
 
 ## Portal de associados
 - Interface original, não uma cópia de outro software. Etapas: cadastro/login, aprovação pelo instituto, perfil, eventos e inscrições, contribuições, comunicação e relatórios administrativos.
