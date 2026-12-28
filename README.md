@@ -53,3 +53,6 @@ Acesse `/admin/conteudo` com uma conta administrativa verificada. Edite identida
 2. Execute `node scripts/configure-local.mjs <chave-publishable-da-homologacao>` uma vez; o arquivo `.env.development.local` é ignorado pelo Git, e o script desativa credenciais de pagamento e cadastro público no desenvolvimento.
 3. Encerre o servidor local anterior com Ctrl+C. Selecione **IZG — Iniciar site local (3001)** no painel Run and Debug (Ctrl+Shift+D) e pressione F5. O site abre no navegador padrão quando o servidor estiver pronto.
 4. Encerre a sessão de debug com Shift+F5. A porta 3001 e o Supabase de homologação são exclusivos desta configuração. Não use credenciais de produção.
+
+### Privacidade e ingresso
+As minutas e inventário ficam em `docs/lgpd/`. A migração de privacidade deixa todos os documentos sem publicação até aprovação formal. Consulte `docs/lgpd/entrega.md` para telas, testes e pendências. Não use dados reais no ambiente de homologação. GitHub Actions fica desabilitado por padrão: execute testes localmente para preservar a regra de custo zero.

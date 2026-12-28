@@ -1,3 +1,4 @@
+import {currentDocuments} from "@/lib/legal";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {checkoutEnabled} from "@/lib/payments/shop-checkout";
@@ -18,7 +19,8 @@ export default async function Loja(){
   const photos=new Map<string,Photo>();
   let failed=false;
   const categories=new Map<string,string>();
-  let canCheckout=checkoutEnabled()===true;
+  const serviceDoc=(await currentDocuments()).servico;
+  let canCheckout=checkoutEnabled()===true&&!!serviceDoc;
   const demo=process.env.NODE_ENV==="development" && process.env.IZG_DEMO_CATALOG_ENABLED==="true";
   if(demo){
     products=demoCatalog.map(item=>({id:item.slug,name:item.name,description:item.description,category:item.category,shop_variants:[{price_cents:item.price,stock_quantity:item.stock,id:item.slug,name:"Padrão",reserved_quantity:0}]}));
@@ -48,6 +50,6 @@ export default async function Loja(){
       <p>{texts.shopDescription}</p>
       <Link href="/loja/pedidos" className="text-link mt-4">Meus pedidos</Link>
     </div>
-    {products.length>0?<ShopCatalog products={products.map(p=>({...p,category:p.category||categories.get(p.category_id||"")||"Outros",photo:photos.get(p.id)} satisfies ShopProduct))} demo={demo} canCheckout={canCheckout}/>:<div className="shop-empty"><ShoppingBag size={30} strokeWidth={1.4} aria-hidden="true"/><h2 className="display text-3xl">{failed?"Catálogo indisponível":"Em preparação"}</h2><p className="text-muted">{failed?"Tente novamente mais tarde.":texts.shopEmpty}</p>{contactLink("Olá! Gostaria de saber mais sobre a loja.")&&<a className="text-link" href={contactLink("Olá! Gostaria de saber mais sobre a loja.")!}>Fale com a comunidade</a>}</div>}
+    {products.length>0?<ShopCatalog products={products.map(p=>({...p,category:p.category||categories.get(p.category_id||"")||"Outros",photo:photos.get(p.id)} satisfies ShopProduct))} demo={demo} canCheckout={canCheckout} serviceVersion={serviceDoc?.id}/>:<div className="shop-empty"><ShoppingBag size={30} strokeWidth={1.4} aria-hidden="true"/><h2 className="display text-3xl">{failed?"Catálogo indisponível":"Em preparação"}</h2><p className="text-muted">{failed?"Tente novamente mais tarde.":texts.shopEmpty}</p>{contactLink("Olá! Gostaria de saber mais sobre a loja.")&&<a className="text-link" href={contactLink("Olá! Gostaria de saber mais sobre a loja.")!}>Fale com a comunidade</a>}</div>}
   </section>;
 }

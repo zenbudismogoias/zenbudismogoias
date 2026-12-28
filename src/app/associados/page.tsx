@@ -1,3 +1,4 @@
+import {LegalLinks} from "@/components/legal-links";
 import Link from "next/link";
 import { requireMember } from "@/lib/supabase/access";
 import { saveProfile } from "./actions";
@@ -19,5 +20,6 @@ export default async function Associados({searchParams}:{searchParams:Promise<{s
     <p className="mt-5 text-sm text-muted">O cadastro no portal não significa aprovação automática como membro associado. Seus dados são restritos à sua conta e à equipe autorizada do Instituto.</p>
     <Link className="cta mt-6" href="/loja/pedidos">Meus pedidos</Link>
     {admin&&<Link className="cta mt-6" href="/admin">Painel administrativo</Link>}
+    <div className="mt-8"><LegalLinks/></div>
   </section>;
 }

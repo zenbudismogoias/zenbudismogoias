@@ -3,7 +3,7 @@ import {z} from "zod";
 import {createServerSupabase} from "@/lib/supabase/server";
 import {serviceDatabase} from "@/lib/supabase/service";
 import {checkoutEnabled,preference} from "@/lib/payments/shop-checkout";
-const input=z.object({variantId:z.uuid(),requestId:z.uuid(),quantity:z.coerce.number().int().min(1).max(20)});
+const input=z.object({variantId:z.uuid(),requestId:z.uuid(),quantity:z.coerce.number().int().min(1).max(20),serviceVersion:z.uuid(),serviceAccept:z.literal("yes")}).strict();
 export async function POST(request:Request){
   // Server-side pricing, authenticated buyer, same-origin request, no card data.
   if(!checkoutEnabled())return NextResponse.json({error:"Compras ainda não habilitadas."},{status:503});
@@ -16,6 +16,10 @@ export async function POST(request:Request){
   const data=await request.formData().catch(()=>null);
   const parsed=input.safeParse(data?Object.fromEntries(data):null);
   if(!parsed.success)return NextResponse.redirect(new URL("/loja?status=invalid",site),303);
+  const {data:ready}=await db.rpc("legal_ready");
+  if(ready!==true)return NextResponse.redirect(new URL("/ingresso",site),303);
+  const accepted=await db.rpc("legal_record",{p_kind:"servico",p_document:parsed.data.serviceVersion,p_action:"accept",p_request:parsed.data.requestId});
+  if(accepted.error||accepted.data!==true)return NextResponse.redirect(new URL("/loja?status=invalid",site),303);
   const service=serviceDatabase();
   const reservation=await service.rpc("shop_reserve_test_order",{p_buyer:user.id,p_request:parsed.data.requestId,p_variant:parsed.data.variantId,p_quantity:parsed.data.quantity});
   if(reservation.error||!reservation.data)return NextResponse.redirect(new URL("/loja/pedidos?status=reservation",site),303);

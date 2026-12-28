@@ -164,3 +164,37 @@ test("Pix estático valida CRC, recebedor e valor livre",async()=>{
  const other=payload("11111111111111");assert.equal(validInstitutionPix(other+pixCrc(other)),false);
  const fixed=payload("58516756000178","50.00");assert.equal(validInstitutionPix(fixed+pixCrc(fixed)),false);
 });
+
+test("documentos públicos existem e não publicam minutas sem aprovação",async()=>{
+ for(const slug of ["privacidade","uso","servico"]){
+  const res=await request("/legal/"+slug);
+  assert.equal(res.status,200);
+  const html=await res.text();
+  assert.match(html,/Documento em revisão/);
+  assert.doesNotMatch(html,/PENDENTE:/);
+  assert.equal((await request("/legal/"+slug+"/download")).status,404);
+ }
+ const html=await (await request("/privacidade")).text();
+ assert.match(html,/mesmo sem uma conta/);
+ assert.match(html,/test@example.invalid/);
+ for(const path of ["/ingresso","/privacidade/meus-dados","/admin/privacidade"]){
+  assert.equal((await request(path)).status,307);
+ }
+});
+test("validação de ingresso recusa campos ausentes e versões antigas", async()=>{
+ const {matchesOnboarding}=await import("../src/lib/legal-validation.ts");
+ const docs=Object.fromEntries(["uso","privacidade","vinculo"].map(k=>[k,{id:k+"-v2"}]));
+ const f=new FormData();
+ assert.equal(matchesOnboarding(f,docs),false);
+ for(const k of ["uso","privacidade","vinculo"]){f.set(k,"yes");f.set(k+"Version",k+"-v2");}
+ f.set("adult","yes");
+ assert.equal(matchesOnboarding(f,docs),true);
+ f.delete("vinculo");assert.equal(matchesOnboarding(f,docs),false);
+ f.set("vinculo","yes");f.set("usoVersion","uso-v1");assert.equal(matchesOnboarding(f,docs),false);
+ assert.equal(matchesOnboarding(f,{}),false);
+});
+test("payload fictício de cartão não aparece na resposta nem logs com checkout desligado",async()=>{
+ const marker="SYNTHETIC_CARD_MARKER_IZG";
+ const res=await request("/api/loja/checkout",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"cardNumber="+marker+"&cvv=000"});
+ assert.equal(res.status,503);assert.doesNotMatch(await res.text(),new RegExp(marker));assert.doesNotMatch(logs,new RegExp(marker));
+});

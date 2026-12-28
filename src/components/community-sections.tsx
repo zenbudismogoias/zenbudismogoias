@@ -56,7 +56,7 @@ export async function CommunityVisit() {
         <a className="cta" href={texts.mapUrl} target="_blank" rel="noopener noreferrer">{texts.directionsButton} <ArrowUpRight size={18} aria-hidden="true"/></a>
         {entrance && <figure className="entrance-photo"><Image src={entrance.url} alt={entrance.alt} width={entrance.width} height={entrance.height} unoptimized/><figcaption>{(entrance.caption || "Entrada do templo").replace(/ · imagem tratada$/,"")}</figcaption></figure>}
       </div>
-      <iframe src={mapEmbed} title="Mapa da localização do Templo Yūkō-Ji" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="visit-map"/>
+      <a href={mapEmbed} target="_blank" rel="noopener noreferrer" className="cta" aria-label="Mapa da localização do Templo Yūkō-Ji">Abrir mapa externo (Google Maps)</a>
     </div>
     {contact && <a href={contact} className="cta mt-6">{texts.visitButton} <ArrowUpRight size={19} aria-hidden="true"/></a>}
   </section>;

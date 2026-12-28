@@ -5,12 +5,18 @@ import { createServerSupabase } from "./server";
 export function isConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 }
-export async function requireMember() {
+export async function requireIdentity() {
   if (!isConfigured()) redirect("/entrar?status=config");
   const db=await createServerSupabase();
   const {data:{user}}=await db.auth.getUser();
   if(!user) redirect("/entrar");
   return {db,user};
+}
+export async function requireMember() {
+  const context=await requireIdentity();
+  const {data,error}=await context.db.rpc("legal_ready");
+  if(error||data!==true)redirect("/ingresso");
+  return context;
 }
 export async function requireAdmin() {
   const context=await requireMember();

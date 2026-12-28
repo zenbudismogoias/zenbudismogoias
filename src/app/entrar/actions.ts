@@ -3,6 +3,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/access";
+import {currentDocuments,matchesOnboarding} from "@/lib/legal";
 const credentials=z.object({email:z.email(),password:z.string().min(1).max(128)});
 const newCredentials=credentials.extend({password:z.string().min(10).max(128)});
 export async function login(form:FormData) {
@@ -18,6 +19,7 @@ export async function login(form:FormData) {
 }
 export async function register(form:FormData) {
   if(!isConfigured()) redirect("/entrar?status=config");
+  if(!matchesOnboarding(form,await currentDocuments()))redirect("/entrar?modo=cadastro&status=legal");
   const parsed=newCredentials.safeParse({email:form.get("email"),password:form.get("password")});
   if(!parsed.success||parsed.data.password!==form.get("confirmPassword")) redirect("/entrar?status=password");
   const site=process.env.NEXT_PUBLIC_SITE_URL;
