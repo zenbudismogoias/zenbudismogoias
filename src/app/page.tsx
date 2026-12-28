@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { isEntrancePhoto } from "@/lib/community-media";
 import { CommunityHistory, CommunityGallery, CommunityVisit } from "@/components/community-sections";
 import Link from "next/link";
 import { ArrowUpRight, HeartHandshake, ShoppingBag, UsersRound } from "lucide-react";
@@ -8,8 +7,7 @@ import {Card, CardHeader, CardTitle, CardContent, CardFooter} from "@/components
 import { getSiteContent } from "@/lib/site-content";
 
 export default async function Home() {
-  const {texts,media}=await getSiteContent();
-  const heroPhoto=media.find(m=>m.kind==="gallery" && !isEntrancePhoto(m));
+  const {texts,heroPhoto}=await getSiteContent();
   const areas = [
   {href:"/dana",title:texts.danaTitle,description:texts.danaDescription,action:texts.danaButton,Icon:HeartHandshake,style:"card-dana"},
   {href:"/loja",title:texts.shopTitle,description:texts.shopDescription,action:texts.shopButton,Icon:ShoppingBag,style:"card-shop"},

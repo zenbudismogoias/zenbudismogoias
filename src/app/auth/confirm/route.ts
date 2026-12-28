@@ -6,7 +6,11 @@ export async function GET(request:NextRequest) {
   if(code && isConfigured()){
     const db=await createServerSupabase();
     const {error}=await db.auth.exchangeCodeForSession(code);
-    if(!error)return NextResponse.redirect(new URL("/associados",request.url));
+    if(!error){
+      const {data:{user}}=await db.auth.getUser();
+      const {data:admin}=user?await db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle():{data:null};
+      return NextResponse.redirect(new URL(admin?"/admin":"/associados",request.url));
+    }
   }
   return NextResponse.redirect(new URL("/entrar?status=error",request.url));
 }

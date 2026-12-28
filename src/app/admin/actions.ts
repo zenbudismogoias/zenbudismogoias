@@ -2,6 +2,7 @@
 import {z} from "zod";
 import {redirect} from "next/navigation";
 import {requireAdmin} from "@/lib/supabase/access";
+import {demoCatalog} from "@/lib/catalog-demo";
 const id=z.string().uuid();
 const name=z.string().trim().min(1).max(150);
 const finish=(error:unknown)=>redirect("/admin?status="+(error?"error":"saved"));
@@ -16,6 +17,14 @@ export async function product(form:FormData){
   const p=z.object({name,category_id:id.nullable(),description:z.string().max(5000)}).safeParse({name:form.get("name"),category_id:form.get("category_id")||null,description:form.get("description")||""});
   if(!p.success)return finish(true);
   const {error}=await db.from("shop_products").insert(p.data);finish(error);
+}
+export async function updateProduct(form:FormData){
+  const {db}=await requireAdmin();
+  const p=z.object({id,name,category_id:id.nullable(),description:z.string().max(5000)}).safeParse({id:form.get("id"),name:form.get("name"),category_id:form.get("category_id")||null,description:form.get("description")||""});
+  if(!p.success)return finish(true);
+  const {id:productId,...values}=p.data;
+  const {error}=await db.from("shop_products").update(values).eq("id",productId);
+  finish(error);
 }
 export async function variant(form:FormData){
   const {db}=await requireAdmin();
@@ -37,7 +46,16 @@ export async function publish(form:FormData){
   const {db}=await requireAdmin();
   const p=id.safeParse(form.get("id"));
   if(!p.success)return finish(true);
-  const {error}=await db.from("shop_products").update({published:form.get("published")==="true"}).eq("id",p.data);finish(error);
+  const published=form.get("published")==="true";
+  if(published){
+    const {data:variants,error:variantError}=await db.from("shop_variants").select("id").eq("product_id",p.data).eq("active",true).limit(1);
+    if(variantError||!variants?.length)return finish(true);
+    if(demoCatalog.some(item=>item.draftId===p.data)){
+      const {data:photo,error:photoError}=await db.from("shop_product_images").select("product_id").eq("product_id",p.data).maybeSingle();
+      if(photoError||!photo)return finish(true);
+    }
+  }
+  const {error}=await db.from("shop_products").update({published}).eq("id",p.data);finish(error);
 }
 
 export async function uploadProductPhoto(form:FormData){
@@ -62,4 +80,15 @@ export async function uploadProductPhoto(form:FormData){
   if(error)await bucket.remove([path]);
   else if(previous?.path)await bucket.remove([previous.path]);
   finish(error);
+}
+
+export async function updateVariant(form:FormData){
+  const {db}=await requireAdmin();
+  const raw=String(form.get("price")||"").replace(",",".");
+  if(!/^\d{1,7}(\.\d{1,2})?$/.test(raw))return finish(true);
+  const [whole,fraction=""]=raw.split(".");
+  const p=z.object({id,name:name.max(100),sku:z.string().trim().min(1).max(60),price_cents:z.number().int().min(1).max(100000000),active:z.boolean()}).safeParse({id:form.get("id"),name:form.get("name"),sku:form.get("sku"),price_cents:Number(whole)*100+Number(fraction.padEnd(2,"0")),active:form.get("active")==="yes"});
+  if(!p.success)return finish(true);
+  const {id:variantId,...values}=p.data;
+  const {error}=await db.from("shop_variants").update(values).eq("id",variantId);finish(error);
 }

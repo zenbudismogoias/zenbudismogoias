@@ -4,6 +4,7 @@
   "description": "Site institucional e loja do Instituto Zen-Budista de Goiás",
   "scripts": {
     "dev": "next dev",
+    "dev:local": "next dev --hostname 127.0.0.1 --port 3001",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",

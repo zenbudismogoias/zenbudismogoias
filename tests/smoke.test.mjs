@@ -92,7 +92,7 @@ test("dana oferece contribuição mensal sem PIX ou cartão configurados", async
   assert.ok(html.includes("https://wa.me/" + fakePhone + "?text="));
 });
 
-for (const path of ["/associados", "/admin", "/admin/conteudo"]) {
+for (const path of ["/associados", "/admin", "/admin/conteudo", "/admin/financeiro", "/loja/pedidos"]) {
   test("área restrita " + path + " redireciona visitante sem configuração de acesso", async () => {
     const response = await request(path);
     assert.ok([303, 307, 308].includes(response.status), "Esperado redirecionamento; recebido " + response.status);
@@ -116,3 +116,29 @@ test("rota inexistente retorna 404", async () => {
   const html = await (await request("/loja")).text();
   assert.doesNotMatch(html, /Catálogo de demonstração local/);
 });
+
+test("comunidade contém as fotos reais e a entrada de referência", async () => {
+  const html = await (await request("/")).text();
+  for (const photo of ["sala-zazen", "sangha-jardim", "jardim-templo", "entrada", "entrada-original"]) {
+    const response = await request("/media/sangha/" + photo + ".webp");
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type") ?? "", /image\/webp/);
+    assert.ok(html.includes("/media/sangha/" + photo + ".webp"));
+  }
+});
+
+test("catálogo de referência contém uma imagem distinta por produto", async () => {
+  const names = ["zafu", "zafu-zabuton", "banco-meditacao", "zafu-modelo-2", "samue", "oryoki", "kit-altar", "incenso", "livro-caminho-zen", "caneca-buddha", "camiseta-buddha", "ecobag-enso"];
+  for (const name of names) {
+    const response = await request("/media/catalogo-demo/" + name + ".webp");
+    assert.equal(response.status, 200, name);
+    assert.match(response.headers.get("content-type") ?? "", /image\/webp/);
+  }
+});
+
+for (const path of ["/api/loja/checkout", "/api/loja/webhook"]) {
+  test("pagamentos bloqueados sem configuração de teste: " + path, async () => {
+    const response = await request(path, {method:"POST", headers:{"content-type":"application/json"},body:"{}"});
+    assert.equal(response.status, 503);
+  });
+}

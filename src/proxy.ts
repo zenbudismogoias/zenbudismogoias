@@ -17,4 +17,4 @@ export async function proxy(request: NextRequest) {
   await db.auth.getClaims();
   return response;
 }
-export const config={matcher:["/associados/:path*","/admin/:path*","/entrar","/auth/:path*"]};
+export const config={matcher:["/associados/:path*","/admin/:path*","/entrar","/auth/:path*","/loja/pedidos","/api/loja/checkout"]};

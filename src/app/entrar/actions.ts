@@ -11,7 +11,9 @@ export async function login(form:FormData) {
   const db=await createServerSupabase();
   const {error}=await db.auth.signInWithPassword(parsed.data);
   if(error) redirect("/entrar?status=invalid");
-  redirect("/associados");
+  const {data:{user}}=await db.auth.getUser();
+  const {data:admin}=user?await db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle():{data:null};
+  redirect(admin?"/admin":"/associados");
 }
 export async function register(form:FormData) {
   if(!isConfigured()) redirect("/entrar?status=config");

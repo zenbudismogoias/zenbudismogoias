@@ -17,6 +17,7 @@ export default async function Associados({searchParams}:{searchParams:Promise<{s
       <button className="cta">Salvar cadastro</button>
     </form>}
     <p className="mt-5 text-sm text-muted">O cadastro no portal não significa aprovação automática como membro associado. Seus dados são restritos à sua conta e à equipe autorizada do Instituto.</p>
+    <Link className="cta mt-6" href="/loja/pedidos">Meus pedidos</Link>
     {admin&&<Link className="cta mt-6" href="/admin">Painel administrativo</Link>}
   </section>;
 }
