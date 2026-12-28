@@ -3,7 +3,8 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/access";
-const credentials=z.object({email:z.email(),password:z.string().min(10).max(128)});
+const credentials=z.object({email:z.email(),password:z.string().min(1).max(128)});
+const newCredentials=credentials.extend({password:z.string().min(10).max(128)});
 export async function login(form:FormData) {
   if(!isConfigured()) redirect("/entrar?status=config");
   const parsed=credentials.safeParse({email:form.get("email"),password:form.get("password")});
@@ -17,8 +18,8 @@ export async function login(form:FormData) {
 }
 export async function register(form:FormData) {
   if(!isConfigured()) redirect("/entrar?status=config");
-  const parsed=credentials.safeParse({email:form.get("email"),password:form.get("password")});
-  if(!parsed.success) redirect("/entrar?status=invalid");
+  const parsed=newCredentials.safeParse({email:form.get("email"),password:form.get("password")});
+  if(!parsed.success||parsed.data.password!==form.get("confirmPassword")) redirect("/entrar?status=password");
   const site=process.env.NEXT_PUBLIC_SITE_URL;
   if(process.env.IZG_REGISTRATION_ENABLED!=="true" && parsed.data.email.toLowerCase()!==process.env.IZG_ADMIN_SETUP_EMAIL?.toLowerCase()) redirect("/entrar?status=registration");
   if(!site) redirect("/entrar?status=config");
@@ -31,4 +32,24 @@ export async function logout() {
   const db=await createServerSupabase();
   await db.auth.signOut();
   redirect("/");
+}
+
+export async function requestPasswordReset(form:FormData){
+ if(!isConfigured()||!process.env.NEXT_PUBLIC_SITE_URL)redirect("/entrar?status=config");
+ const email=z.email().safeParse(form.get("email"));
+ if(!email.success)redirect("/entrar?status=invalid");
+ const db=await createServerSupabase();
+ await db.auth.resetPasswordForEmail(email.data,{redirectTo:new URL("/auth/confirm?flow=recovery",process.env.NEXT_PUBLIC_SITE_URL).href});
+ redirect("/entrar?status=resetrequested");
+}
+export async function updatePassword(form:FormData){
+ if(!isConfigured())redirect("/entrar?status=config");
+ const db=await createServerSupabase();const {data:{user}}=await db.auth.getUser();
+ if(!user)redirect("/entrar?status=expired");
+ const password=z.string().min(10).max(128).safeParse(form.get("password"));
+ if(!password.success||password.data!==form.get("confirmPassword"))redirect("/redefinir-senha?status=invalid");
+ const {error}=await db.auth.updateUser({password:password.data});
+ if(error)redirect("/redefinir-senha?status=error");
+ await db.auth.signOut({scope:"global"});
+ redirect("/entrar?status=resetdone");
 }

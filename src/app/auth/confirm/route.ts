@@ -7,6 +7,7 @@ export async function GET(request:NextRequest) {
     const db=await createServerSupabase();
     const {error}=await db.auth.exchangeCodeForSession(code);
     if(!error){
+      if(request.nextUrl.searchParams.get("flow")==="recovery")return NextResponse.redirect(new URL("/redefinir-senha",request.url));
       const {data:{user}}=await db.auth.getUser();
       const {data:admin}=user?await db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle():{data:null};
       return NextResponse.redirect(new URL(admin?"/admin":"/associados",request.url));

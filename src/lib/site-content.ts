@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { z } from "zod";
+import { donationSchema, donationDefaults } from "./donation-config";
 import { community } from "./community";
 import { bundledGallery, defaultGallerySettings } from "./bundled-gallery";
 import { isEntrancePhoto } from "./community-media";
@@ -64,10 +65,10 @@ const gallerySettingsSchema=z.array(z.object({id:z.string().refine(id=>bundledGa
 const mediaChoice=z.string().max(70).refine(v=>v==="auto"||v==="none"||/^bundled-[a-z0-9-]+$/.test(v)||z.uuid().safeParse(v).success);
 const defaultVisuals={hero:"auto",entrance:"auto",symbol:"auto",hiddenUploaded:[] as string[]};
 const visualsSchema=z.object({hero:mediaChoice,entrance:mediaChoice,symbol:mediaChoice,hiddenUploaded:z.array(z.uuid()).max(500)}).default(defaultVisuals);
-export const contentSchema=z.object({texts:textSchema,schedule:scheduleSchema,gallery:gallerySettingsSchema,visuals:visualsSchema});
+export const contentSchema=z.object({texts:textSchema,schedule:scheduleSchema,gallery:gallerySettingsSchema,visuals:visualsSchema,donations:donationSchema.default(donationDefaults)});
 export type EditableContent=z.infer<typeof contentSchema>;
 export type Media={id:string;path:string;kind:"gallery"|"logo";alt:string;caption:string;width:number;height:number;position:number;url:string};
-export const fallbackContent:EditableContent={texts:defaults,schedule:community.schedule,gallery:defaultGallerySettings,visuals:defaultVisuals};
+export const fallbackContent:EditableContent={texts:defaults,schedule:community.schedule,gallery:defaultGallerySettings,visuals:defaultVisuals,donations:donationDefaults};
 function bundledMedia(gallery:EditableContent["gallery"]):Media[]{
  return gallery.flatMap(entry=>{
   const photo=bundledGallery.find(image=>image.id===entry.id);
@@ -80,7 +81,7 @@ function chooseVisuals(media:Media[],visuals:EditableContent["visuals"]){
  const choose=(id:string,items:Media[],fallback:Media|undefined)=>id==="none"?undefined:id==="auto"?fallback:items.find(m=>m.id===id)||fallback;
  const entrancePhoto=choose(visuals.entrance,gallery,gallery.find(isEntrancePhoto));
  const heroCandidates=gallery.filter(m=>m.id!==entrancePhoto?.id);
- const heroPhoto=choose(visuals.hero,heroCandidates,heroCandidates.find(m=>!isEntrancePhoto(m)));
+ const heroPhoto=choose(visuals.hero,heroCandidates,heroCandidates.find(m=>m.id==="bundled-sangha-jardim")||heroCandidates.find(m=>!isEntrancePhoto(m)));
  const symbols=media.filter(m=>m.kind==="logo");
  const symbol=choose(visuals.symbol,symbols,symbols[0]);
  return {heroPhoto,entrancePhoto,logo:visuals.symbol==="none"?null:symbol?.url||"/izg-logo.webp"};

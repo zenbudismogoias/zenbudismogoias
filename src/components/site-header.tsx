@@ -10,7 +10,7 @@ export async function SiteHeader() {
       <span className="brand-subtitle">{texts.instituteName}</span></div>
     </Link>
     <nav aria-label="Navegação principal" className="main-nav">
-      {links.map(link=><Link className={link.href==="/dana"?"nav-dana":""} key={link.href} href={link.href}>{link.label}</Link>)}
+      {links.map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}
     </nav>
   </div></header>;
 }

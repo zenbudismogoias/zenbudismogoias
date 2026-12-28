@@ -79,6 +79,9 @@ test("home oferece navegação para loja, dana, associados e WhatsApp", async ()
   assert.match(html, /Mapa da localização do Templo/);
   assert.ok(!html.includes("Horários e localização"));
   assert.ok(html.indexOf('href="/dana"') < html.indexOf('href="/loja"'));
+  assert.doesNotMatch(html,/Ver foto original|Encontros da Sangha|Sala de prática<\/figcaption>/);
+  assert.match(html,/Sesshin/);
+  assert.match(html,/Zendō/);
   assert.match(html, /Há registros de atividades da comunidade desde 2011/);
 });
 
@@ -88,11 +91,12 @@ test("dana oferece contribuição mensal sem PIX ou cartão configurados", async
   assert.match(html, /Disponível após a configuração institucional/);
   assert.match(html, /pagamento por cartão de crédito está em preparação/);
   assert.match(html, /Continuar com cartão/);
+  assert.doesNotMatch(html,/Se esta sugestão de colaboração|É possível cancelar sua contribuição mensal/);
   assert.doesNotMatch(html, /number-card|card-number|autocomplete="cc-number"/);
   assert.ok(html.includes("https://wa.me/" + fakePhone + "?text="));
 });
 
-for (const path of ["/associados", "/admin", "/admin/conteudo", "/admin/financeiro", "/loja/pedidos"]) {
+for (const path of ["/associados", "/redefinir-senha", "/admin", "/admin/dana", "/admin/conteudo", "/admin/financeiro", "/loja/pedidos"]) {
   test("área restrita " + path + " redireciona visitante sem configuração de acesso", async () => {
     const response = await request(path);
     assert.ok([303, 307, 308].includes(response.status), "Esperado redirecionamento; recebido " + response.status);
@@ -119,7 +123,7 @@ test("rota inexistente retorna 404", async () => {
 
 test("comunidade contém as fotos reais e a entrada de referência", async () => {
   const html = await (await request("/")).text();
-  for (const photo of ["sala-zazen", "sangha-jardim", "jardim-templo", "entrada", "entrada-original"]) {
+  for (const photo of ["sala-zazen", "sangha-jardim", "jardim-templo", "entrada"]) {
     const response = await request("/media/sangha/" + photo + ".webp");
     assert.equal(response.status, 200);
     assert.match(response.headers.get("content-type") ?? "", /image\/webp/);
@@ -142,3 +146,21 @@ for (const path of ["/api/loja/checkout", "/api/loja/webhook"]) {
     assert.equal(response.status, 503);
   });
 }
+
+test("WhatsApp aparece em todas as páginas públicas",async()=>{
+ for(const path of ["/","/comunidade","/dana","/loja","/entrar"]){
+  const html=await (await request(path)).text();
+  assert.ok(html.includes("https://wa.me/"+fakePhone+"?text="),path);
+  assert.match(html,/Fale conosco pelo WhatsApp/);
+ }
+});
+test("Pix estático valida CRC, recebedor e valor livre",async()=>{
+ const {pixCrc,validInstitutionPix}=await import("../src/lib/pix-validation.ts");
+ const tag=(key,value)=>key+String(value.length).padStart(2,"0")+value;
+ const payload=(cnpj,amount="")=>tag("00","01")+tag("26",tag("00","br.gov.bcb.pix")+tag("01",cnpj))+tag("52","0000")+tag("53","986")+(amount?tag("54",amount):"")+tag("58","BR")+tag("59","INSTITUTO ZEN")+tag("60","GOIANIA")+tag("62",tag("05","***"))+"6304";
+ const valid=payload("58516756000178");
+ assert.equal(validInstitutionPix(valid+pixCrc(valid)),true);
+ assert.equal(validInstitutionPix(valid+"0000"),false);
+ const other=payload("11111111111111");assert.equal(validInstitutionPix(other+pixCrc(other)),false);
+ const fixed=payload("58516756000178","50.00");assert.equal(validInstitutionPix(fixed+pixCrc(fixed)),false);
+});

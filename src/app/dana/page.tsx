@@ -3,11 +3,12 @@ import { DonationAmount } from "@/components/donation-amount";
 import type { Metadata } from "next";
 import {getSiteContent} from "@/lib/site-content";
 import { CopyPix } from "@/components/copy-pix";
-import { institution, contactLink, whatsappLink, displayedPhone } from "@/lib/institution";
+import { contactLink } from "@/lib/institution";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {title:"Dāna — Generosidade e Partilha"};
 export default async function Dana() {
-  const {texts}=await getSiteContent();
+  const {texts,donations}=await getSiteContent();
+  const institution=donations;
   const monthlyMessage=texts.donationMonthlyMessage; const paymentMessage=texts.donationContactMessage;
   return <>
     <section className="shell max-w-4xl py-16 md:py-24">
@@ -30,16 +31,16 @@ export default async function Dana() {
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Pix</h3>
             <p className="mt-4 text-sm text-muted">Chave CNPJ</p>
-            <p className="mt-1 text-xl font-semibold tabular-nums">{institution.pix || "Disponível após a configuração institucional"}</p>
+            <p className="mt-1 text-xl font-semibold tabular-nums">{(institution.pixEnabled && institution.pix) || "Disponível após a configuração institucional"}</p>
             <p className="mt-2 text-sm">Instituto Zen-Budista de Goiás</p>
-            {institution.pixQrImage && institution.pixCopyPaste && <Image src={institution.pixQrImage} alt="QR Code Pix oficial do Instituto" width={240} height={240} unoptimized className="pix-qr"/>}
-            {institution.pixCopyPaste ? <CopyPix pix={institution.pixCopyPaste} fullCode/> : institution.pix && <CopyPix pix={institution.pix}/>}
+            {institution.pixEnabled && institution.pixQrImage && institution.pixCopyPaste && <Image src={institution.pixQrImage} alt="QR Code Pix oficial do Instituto" width={240} height={240} unoptimized className="pix-qr"/>}
+            {institution.pixEnabled && (institution.pixCopyPaste ? <CopyPix pix={institution.pixCopyPaste} fullCode/> : institution.pix && <CopyPix pix={institution.pix}/>)}
           </article>
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Transferência</h3>
             <dl className="mt-4 space-y-2 text-sm">
-              <div><dt className="text-muted">Instituição</dt><dd>{institution.bank || "A configurar"}</dd></div>
-              <div className="grid grid-cols-2 gap-4"><div><dt className="text-muted">Agência</dt><dd className="tabular-nums">{institution.agency || "—"}</dd></div><div><dt className="text-muted">Conta</dt><dd className="tabular-nums">{institution.account || "—"}</dd></div></div>
+              <div><dt className="text-muted">Instituição</dt><dd>{(institution.transferEnabled && institution.bank) || "A configurar"}</dd></div>
+              <div className="grid grid-cols-2 gap-4"><div><dt className="text-muted">Agência</dt><dd className="tabular-nums">{(institution.transferEnabled && institution.agency) || "—"}</dd></div><div><dt className="text-muted">Conta</dt><dd className="tabular-nums">{(institution.transferEnabled && institution.account) || "—"}</dd></div></div>
               <div><dt className="text-muted">Titular</dt><dd>Instituto Zen-Budista de Goiás</dd></div>
             </dl>
           </article>
@@ -48,7 +49,7 @@ export default async function Dana() {
             <p className="mt-4 text-muted">{texts.donationBoletoDescription}</p>
             {contactLink(paymentMessage) && <a className="text-link mt-5 inline-block" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">Fale conosco</a>}
           </article>
-          <DonationAmount/>
+          <DonationAmount suggested={institution.suggested} monthly={institution.monthly}/>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <article className="border-t border-[var(--line)] py-7"><h3 className="display text-3xl">{texts.donationSingleTitle}</h3><p className="mt-3 text-muted">{texts.donationSingleDescription}</p></article>
@@ -58,8 +59,6 @@ export default async function Dana() {
       </div>
     </section>
     <section className="shell max-w-4xl py-12 md:py-16">
-      <p>{texts.donationContactIntro} {whatsappLink(paymentMessage) ? <a className="text-link" href={whatsappLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">WhatsApp {displayedPhone()}</a> : "canal de atendimento"}{institution.email && <> ou pelo e-mail <a className="text-link break-all" href={"mailto:"+institution.email}>{institution.email}</a></>}.</p>
-      <p className="mt-4 text-muted">{texts.donationCancelIntro} {institution.email ? <a className="text-link break-all" href={"mailto:"+institution.email}>{institution.email}</a> : "institucional"}.</p>
       <p className="display mt-8 text-3xl">{texts.danaClosing}</p>
     </section>
   </>;

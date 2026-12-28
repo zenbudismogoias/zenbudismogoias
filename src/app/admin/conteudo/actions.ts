@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/supabase/access";
 import { defaultGallerySettings } from "@/lib/bundled-gallery";
-import { contentSchema, defaults } from "@/lib/site-content";
+import { contentSchema, defaults, getSiteContent } from "@/lib/site-content";
 const finish=(success:boolean)=>redirect("/admin/conteudo?status="+(success?"saved":"error"));
 export async function saveContent(form:FormData){
  const {db}=await requireAdmin();
@@ -17,7 +17,8 @@ export async function saveContent(form:FormData){
   position:Number(form.get("gallery-position-"+photo.id)),
  }));
  const visuals={hero:form.get("visual-hero"),entrance:form.get("visual-entrance"),symbol:form.get("visual-symbol"),hiddenUploaded:form.getAll("hidden-uploaded")};
- const parsed=contentSchema.safeParse({texts,schedule,gallery,visuals});
+ const current=await getSiteContent();
+ const parsed=contentSchema.safeParse({texts,schedule,gallery,visuals,donations:current.donations});
  if(!parsed.success)return finish(false);
  if(Buffer.byteLength(JSON.stringify(parsed.data),"utf8")>140000)return finish(false);
  const revision=String(form.get("revision")||"");
