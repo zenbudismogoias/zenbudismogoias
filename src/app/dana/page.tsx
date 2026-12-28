@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { DonationAmount } from "@/components/donation-amount";
 import type { Metadata } from "next";
 import {getSiteContent} from "@/lib/site-content";
 import { CopyPix } from "@/components/copy-pix";
@@ -25,13 +27,14 @@ export default async function Dana() {
       <div className="shell py-14 md:py-20">
         <h2 className="display text-4xl md:text-5xl">Formas de contribuição</h2>
         <p className="mt-4 max-w-xl text-muted">Escolha a forma, o valor e a frequência de acordo com sua disponibilidade. Toda contribuição é voluntária.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 donation-grid">
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Pix</h3>
             <p className="mt-4 text-sm text-muted">Chave CNPJ</p>
             <p className="mt-1 text-xl font-semibold tabular-nums">{institution.pix || "Disponível após a configuração institucional"}</p>
             <p className="mt-2 text-sm">Instituto Zen-Budista de Goiás</p>
-            {institution.pix && <CopyPix pix={institution.pix}/>}
+            {institution.pixQrImage && institution.pixCopyPaste && <Image src={institution.pixQrImage} alt="QR Code Pix oficial do Instituto" width={240} height={240} unoptimized className="pix-qr"/>}
+            {institution.pixCopyPaste ? <CopyPix pix={institution.pixCopyPaste} fullCode/> : institution.pix && <CopyPix pix={institution.pix}/>}
           </article>
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Transferência</h3>
@@ -42,10 +45,11 @@ export default async function Dana() {
             </dl>
           </article>
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
-            <h3 className="display text-3xl">Boleto e cartão</h3>
-            <p className="mt-4 text-muted">Converse com a comunidade para solicitar o boleto. O pagamento por cartão de crédito está em preparação.</p>
+            <h3 className="display text-3xl">Boleto</h3>
+            <p className="mt-4 text-muted">Converse com a comunidade para solicitar o boleto.</p>
             {contactLink(paymentMessage) && <a className="text-link mt-5 inline-block" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">Fale conosco</a>}
           </article>
+          <DonationAmount/>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <article className="border-t border-[var(--line)] py-7"><h3 className="display text-3xl">Contribuição única</h3><p className="mt-3 text-muted">Use Pix ou transferência e escolha livremente o valor.</p></article>

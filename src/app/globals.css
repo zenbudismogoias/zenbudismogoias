@@ -204,3 +204,74 @@ body { font-family:"DM Sans",Arial,sans-serif; }
  .weekly-title { min-height:0; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; } }
+
+/* Community: a restrained editorial layout that makes the real Sangha the focus. */
+.community-hero { color:#f8f7f4; background:#181818; border-bottom:1px solid #343434; }
+.community-hero-inner { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:clamp(2rem,6vw,6rem); align-items:center; padding-block:clamp(3.75rem,7vw,7rem); }
+.community-hero-inner.with-photo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.community-hero-title { font-size:clamp(3.7rem,7.3vw,7.4rem); line-height:.96; letter-spacing:-.055em; overflow-wrap:anywhere; }
+.community-hero-description { max-width:38rem; font-size:clamp(1rem,1.5vw,1.15rem); line-height:1.75; color:#dad7d1; margin-top:1.5rem; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; margin-top:2rem; }
+.community-hero .cta { background:#f8f7f4; color:#181818; }
+.hero-secondary { display:inline-flex; gap:.45rem; align-items:center; min-height:44px; color:#f8f7f4; text-underline-offset:.3em; text-decoration:underline; }
+.community-hero-quote { font-size:clamp(2.2rem,3.3vw,3.6rem); color:#e3dfd7; max-width:17ch; border-left:1px solid #82796d; padding-left:1.6rem; line-height:1.1; }
+.community-hero-photo { position:relative; overflow:hidden; background:#2b2a28; border-radius:.5rem; }
+.community-hero-photo img { width:100%; height:auto; aspect-ratio:5/4; object-fit:cover; display:block; }
+.community-hero-photo figcaption { padding:.75rem 1rem; font-size:.85rem; color:#e7e3dc; }
+.main-nav .nav-dana { border-bottom:2px solid #c14a50; }
+.visit-map-layout { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); margin-top:2rem; border:1px solid var(--line); border-radius:.6rem; overflow:hidden; background:white; }
+.visit-map-copy { padding:clamp(1.5rem,3vw,2.5rem); display:flex; align-items:flex-start; flex-direction:column; gap:1rem; }
+.visit-map-copy>svg { color:var(--accent); }
+.visit-map-copy address { color:var(--muted); font-style:normal; line-height:1.7; }
+.visit-map { width:100%; min-height:350px; border:0; align-self:stretch; }
+.entrance-photo { width:100%; margin-top:.5rem; }
+.entrance-photo img { width:100%; height:auto; max-height:280px; object-fit:contain; background:var(--warm); border-radius:.25rem; }
+.entrance-photo figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+.card-shop { background:transparent; color:var(--ink); border-color:var(--line); }
+.card-shop .feature-icon,.card-shop .card-link { color:var(--ink); }
+.card-shop .card-content { color:var(--muted); }
+.card-shop .card-footer { border-color:var(--line); }
+.card-shop a:focus-visible { outline-color:var(--ink); }
+.card-dana { background:#181818; color:#fff; border-color:#181818; }
+.card-dana .feature-icon,.card-dana .card-link { color:#fff; }
+.card-dana .card-content { color:#d8d5cf; }
+.card-dana .card-footer { border-color:#505050; }
+.card-dana a:focus-visible { outline-color:#fff; }
+@media(max-width:700px) {
+ .community-hero-inner,.community-hero-inner.with-photo,.visit-map-layout { grid-template-columns:1fr; }
+ .community-hero-quote { font-size:2.2rem; margin-top:.5rem; }
+ .community-hero-title { font-size:clamp(3.2rem,12vw,5.4rem); }
+ .visit-map { min-height:300px; }
+}
+.donation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
+.donation-grid>article { border:1px solid var(--line); background:var(--paper); border-radius:.5rem; padding:clamp(1.3rem,3vw,2rem); }
+.donation-amount { display:flex; flex-direction:column; gap:1rem; }
+.donation-amount>svg { color:var(--accent); }
+.donation-choices { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.6rem; }
+.donation-choices button,.donation-option { display:flex; align-items:center; gap:.4rem; border:1px solid var(--line); border-radius:.3rem; min-height:44px; padding:.55rem .8rem; cursor:pointer; background:white; }
+.donation-choices button[aria-pressed="true"],.donation-option:has(input:checked) { background:#181818; color:#fff; border-color:#181818; }
+.donation-custom { display:grid; gap:.35rem; margin-top:.8rem; font-size:.9rem; }
+.donation-custom input { min-height:44px; width:100%; padding:.65rem .8rem; border:1px solid #b9b5ac; border-radius:.3rem; background:white; }
+.donation-amount .cta:disabled { opacity:.5; cursor:not-allowed; }
+.donation-preview { padding:1rem; background:var(--warm); border-left:2px solid var(--accent); }
+.pix-code { display:flex; align-items:center; gap:.5rem; padding:.8rem; background:var(--warm); border:1px solid var(--line); margin-bottom:.8rem; width:100%; text-align:left; cursor:pointer; }
+.pix-code span { overflow-wrap:anywhere; font-size:.8rem; font-family:monospace; min-width:0; }
+.pix-code svg { flex:none; }
+.pix-qr { margin:1rem auto; display:block; width:min(100%,240px); height:auto; background:white; }
+@media(max-width:650px) { .donation-grid { grid-template-columns:1fr; } }
+.shop-section { padding-block:clamp(3rem,6vw,6rem); }
+.shop-intro { border-bottom:1px solid var(--line); padding-bottom:2rem; margin-bottom:2rem; }
+.shop-intro p { color:var(--muted); max-width:38rem; margin-top:1rem; }
+.shop-catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.product-card { border:1px solid var(--line); border-radius:.5rem; overflow:hidden; background:white; display:flex; flex-direction:column; }
+.product-photo { display:block; width:100%; aspect-ratio:4/3; height:auto; object-fit:contain; background:var(--warm); }
+.product-photo-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; color:var(--muted); font-size:.85rem; }
+.product-card-info { padding:1.4rem; display:flex; flex-direction:column; gap:.8rem; flex:1; }
+.product-price { font-weight:700; font-size:1.25rem; font-variant-numeric:tabular-nums; }
+.product-link { display:flex; align-items:center; gap:.5rem; margin-top:auto; min-height:44px; }
+.shop-empty { padding:2rem; background:var(--warm); border:1px solid var(--line); display:grid; justify-items:start; gap:1rem; border-radius:.5rem; }
+.shop-demo { background:var(--warm); padding:1rem; border-left:2px solid var(--accent); margin-bottom:1.25rem; }
+@media(max-width:900px){.shop-catalog{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.shop-catalog{grid-template-columns:1fr;}}
+
+.zen-decoration { width:36px; height:29px; object-fit:contain; border-radius:2px; flex:none; }

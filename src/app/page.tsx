@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isEntrancePhoto } from "@/lib/community-media";
 import { CommunityHistory, CommunityGallery, CommunityVisit } from "@/components/community-sections";
 import Link from "next/link";
 import { ArrowUpRight, HeartHandshake, ShoppingBag, UsersRound } from "lucide-react";
@@ -7,25 +8,29 @@ import {Card, CardHeader, CardTitle, CardContent, CardFooter} from "@/components
 import { getSiteContent } from "@/lib/site-content";
 
 export default async function Home() {
-  const {texts,logo}=await getSiteContent();
+  const {texts,media}=await getSiteContent();
+  const heroPhoto=media.find(m=>m.kind==="gallery" && !isEntrancePhoto(m));
   const areas = [
-  {href:"/loja",title:texts.shopTitle,description:texts.shopDescription,action:texts.shopButton,Icon:ShoppingBag,style:"card-shop"},
   {href:"/dana",title:texts.danaTitle,description:texts.danaDescription,action:texts.danaButton,Icon:HeartHandshake,style:"card-dana"},
+  {href:"/loja",title:texts.shopTitle,description:texts.shopDescription,action:texts.shopButton,Icon:ShoppingBag,style:"card-shop"},
   {href:"/associados",title:texts.memberTitle,description:texts.memberDescription,action:texts.memberButton,Icon:UsersRound,style:"card-member"},
 ] as const;
 
   return <>
-    <section className="hero-band"><div className="shell home-hero">
-      <div className="hero-copy">
+    <section className="community-hero"><div className={`shell community-hero-inner ${heroPhoto ? "with-photo" : ""}`}>
+      <div className="community-hero-copy">
         <p className="hero-location">{texts.heroLocation}</p>
-        <h1 className="display hero-title">{texts.templeName.startsWith("Templo ") ? <>Templo<br/>{texts.templeName.slice(7)}</> : texts.templeName}</h1>
-        <p className="hero-description">{texts.heroDescription}</p>
-        <Link href="#historia" className="cta">{texts.heroButton} <ArrowUpRight size={19} aria-hidden="true"/></Link>
+        <h1 className="display community-hero-title">{texts.templeName}</h1>
+        <p className="community-hero-description">{texts.heroDescription}</p>
+        <div className="hero-actions">
+          <Link href="#visite" className="cta">{texts.visitHeading}<ArrowUpRight size={19} aria-hidden="true"/></Link>
+          <Link href="#historia" className="hero-secondary">{texts.heroButton}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+        </div>
       </div>
-      <aside className="hero-quote">
-        <Image src={logo} alt="Símbolo do IZG: círculo de pincelada preto com selo Zen em vermelho" width={510} height={401} className="hero-symbol" priority unoptimized/>
-        <p className="display quote-type">{texts.quote}</p>
-      </aside>
+      {heroPhoto ? <figure className="community-hero-photo">
+        <Image src={heroPhoto.url} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} priority unoptimized/>
+        {heroPhoto.caption && <figcaption>{heroPhoto.caption}</figcaption>}
+      </figure> : <p className="display community-hero-quote">{texts.quote}</p>}
     </div></section>
     <CommunityHistory/>
     <CommunityVisit/>

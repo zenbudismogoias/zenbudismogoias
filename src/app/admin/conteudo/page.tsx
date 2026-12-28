@@ -22,8 +22,9 @@ export default async function ContentAdmin({searchParams}:{searchParams:Promise<
     <ScheduleEditor initial={content.schedule}/><button className="cta justify-self-start">Salvar conteúdo e agenda</button>
   </form>
   <h2 className="display mt-14 text-4xl" id="imagens">Imagens do site</h2>
+  <p className="mt-3 text-muted">A primeira foto da galeria será a imagem de abertura. Para identificar a entrada do templo, use a palavra Entrada na descrição ou legenda da foto; ela aparecerá ao lado do mapa.</p>
   <form action={uploadMedia} className="admin-form mt-5">
-   <label>Tipo<select name="kind"><option value="gallery">Galeria da Sangha</option><option value="logo">Símbolo do templo</option></select></label>
+   <label>Tipo<select name="kind"><option value="gallery">Galeria da Sangha</option><option value="logo">Símbolo zen (reserva)</option></select></label>
    <label>Imagem (JPG, PNG ou WebP, até 4 MB)<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required/></label>
    <label>Descrição para acessibilidade<input name="alt" maxLength={200} required/></label>
    <label>Legenda<input name="caption" maxLength={300}/></label>

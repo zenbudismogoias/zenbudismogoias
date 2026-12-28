@@ -39,3 +39,27 @@ export async function publish(form:FormData){
   if(!p.success)return finish(true);
   const {error}=await db.from("shop_products").update({published:form.get("published")==="true"}).eq("id",p.data);finish(error);
 }
+
+export async function uploadProductPhoto(form:FormData){
+  const {db}=await requireAdmin();
+  const p=z.object({product_id:id,alt:z.string().trim().min(1).max(200)}).safeParse({product_id:form.get("product_id"),alt:form.get("alt")});
+  const file=form.get("image");
+  if(!p.success || !(file instanceof File) || file.size<1 || file.size>4194304 || !["image/jpeg","image/png","image/webp"].includes(file.type) || form.get("approved")!=="yes")return finish(true);
+  const {data:previous,error:lookupError}=await db.from("shop_product_images").select("path").eq("product_id",p.data.product_id).maybeSingle();
+  if(lookupError)return finish(true);
+  const {default:sharp}=await import("sharp");
+  const {randomUUID}=await import("node:crypto");
+  let result;
+  try {
+    result=await sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:25000000,failOn:"error"}).rotate().resize({width:1800,height:1800,fit:"inside",withoutEnlargement:true}).webp({quality:86}).toBuffer({resolveWithObject:true});
+  }catch{return finish(true);}
+  if(result.data.length>4194304)return finish(true);
+  const path=randomUUID()+".webp";
+  const bucket=db.storage.from("izg-site-media");
+  const {error:uploadError}=await bucket.upload(path,result.data,{contentType:"image/webp",upsert:false});
+  if(uploadError)return finish(true);
+  const {error}=await db.from("shop_product_images").upsert({...p.data,path,width:result.info.width,height:result.info.height});
+  if(error)await bucket.remove([path]);
+  else if(previous?.path)await bucket.remove([previous.path]);
+  finish(error);
+}

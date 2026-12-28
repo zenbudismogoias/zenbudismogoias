@@ -21,7 +21,7 @@ before(async () => {
       NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
       IZG_REGISTRATION_ENABLED: "false", IZG_ADMIN_SETUP_EMAIL: "",
       IZG_CONTACT_EMAIL: "test@example.invalid", IZG_WHATSAPP_NUMBER: fakePhone,
-      IZG_PIX_CNPJ: "", IZG_BANK_NAME: "", IZG_BANK_AGENCY: "", IZG_BANK_ACCOUNT: "",
+      IZG_PIX_CNPJ: "", IZG_PIX_COPY_PASTE: "", IZG_PIX_QR_IMAGE: "", IZG_DEMO_CATALOG_ENABLED: "true", IZG_BANK_NAME: "", IZG_BANK_AGENCY: "", IZG_BANK_ACCOUNT: "",
       MERCADO_PAGO_TEST_ENABLED: "false", MERCADO_PAGO_ACCESS_TOKEN: "", MERCADO_PAGO_WEBHOOK_SECRET: "" },
     stdio: ["ignore", "pipe", "pipe"]
   });
@@ -76,6 +76,10 @@ test("home oferece navegação para loja, dana, associados e WhatsApp", async ()
   }
   assert.ok(html.includes("https://wa.me/" + fakePhone + "?text="));
   assert.match(html, /Prática para iniciantes/);
+  assert.match(html, /Mapa da localização do Templo/);
+  assert.ok(!html.includes("Horários e localização"));
+  assert.ok(html.indexOf('href="/dana"') < html.indexOf('href="/loja"'));
+  assert.match(html, /Há registros de atividades da comunidade desde 2011/);
 });
 
 test("dana oferece contribuição mensal sem PIX ou cartão configurados", async () => {
@@ -83,6 +87,8 @@ test("dana oferece contribuição mensal sem PIX ou cartão configurados", async
   assert.match(html, /Quero contribuir mensalmente/);
   assert.match(html, /Disponível após a configuração institucional/);
   assert.match(html, /pagamento por cartão de crédito está em preparação/);
+  assert.match(html, /Continuar com cartão/);
+  assert.doesNotMatch(html, /number-card|card-number|autocomplete="cc-number"/);
   assert.ok(html.includes("https://wa.me/" + fakePhone + "?text="));
 });
 
@@ -104,4 +110,9 @@ test("login sem banco configurado não oferece cadastro", async () => {
 
 test("rota inexistente retorna 404", async () => {
   assert.equal((await request("/rota-inexistente-teste-izg")).status, 404);
+});
+
+ test("produção não exibe catálogo de demonstração", async () => {
+  const html = await (await request("/loja")).text();
+  assert.doesNotMatch(html, /Catálogo de demonstração local/);
 });
