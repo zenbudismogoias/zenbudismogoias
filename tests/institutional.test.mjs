@@ -26,8 +26,11 @@ test("associação pública orienta formulário, aplicativo e doações",async()
  assert.doesNotMatch(html,/name="password"|Você será direcionado ao Enuves|Dana \(Generosidade\)/);
  assert.match(html,/href="\/dana"/);assert.match(html,/href="https:\/\/wa.me\/5562996142536/);
 });
-test("Dana orienta Enuves e contato sem checkout",async()=>{
- const html=await (await request("/dana")).text();assert.match(html,/Acessar Dāna no Enuves/);assert.doesNotMatch(html,/Continuar com cartão/);
+test("Dana distingue doação espontânea, boleto mensal, cartão e associação",async()=>{
+ const html=await (await request("/dana")).text();
+ for(const text of ["Pix","Boleto mensal","Cadastrar no Enuves","Cartão de crédito","aprovação da Mesa Diretora","contribuição espontânea","Solicitar chave Pix"])assert.ok(html.includes(text),text);
+ assert.doesNotMatch(html,/Continuar com cartão|name="card-number"|Copiar chave Pix/);
+ assert.match(html,/https:\/\/www.enuv.es\/Uy7I8yi/);
 });
 test("contato exibe canais e endereço",async()=>{
  const html=await (await request("/contato")).text();

@@ -1,5 +1,7 @@
 import {institutionalMode} from "@/lib/test-access";
 import {ENUVES_URL} from "@/components/membership-instructions";
+import Link from "next/link";
+import {ArrowRight,ArrowUpRight,CalendarDays,CreditCard,QrCode,MessageCircle} from "lucide-react";
 import Image from "next/image";
 import { DonationAmount } from "@/components/donation-amount";
 import type { Metadata } from "next";
@@ -11,6 +13,7 @@ export const metadata: Metadata = {title:"Dāna — Generosidade e Partilha"};
 export default async function Dana() {
   const {texts,donations}=await getSiteContent();
   const institution=donations;
+  const institutional= institutionalMode();
   const monthlyMessage=texts.donationMonthlyMessage; const paymentMessage=texts.donationContactMessage;
   return <>
     <section className="shell max-w-4xl py-16 md:py-24">
@@ -28,8 +31,17 @@ export default async function Dana() {
     <section id="contribuicoes" className="scroll-mt-6 border-y border-[var(--line)] bg-[var(--warm)]">
       <div className="shell py-14 md:py-20">
         <h2 className="display text-4xl md:text-5xl">{texts.donationMethodsTitle}</h2>
-        <p className="mt-4 max-w-xl text-muted">{texts.donationMethodsDescription}</p>
-        {institutionalMode()?<article className="institution-panel mt-8"><h3 className="display text-3xl">Contribua pelo Enuves</h3><p>{texts.enuvesDanaText}</p><div className="flex flex-wrap gap-4"><a className="cta" href={ENUVES_URL} target="_blank" rel="noopener noreferrer">Acessar Dāna no Enuves</a>{contactLink(paymentMessage)&&<a className="text-link" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">Solicitar orientação sobre contribuição pelo WhatsApp</a>}</div></article>:<>
+        <p className="mt-4 max-w-xl text-muted">{institutional?texts.institutionalDonationIntro:texts.donationMethodsDescription}</p>
+        {institutional?<div className="institutional-dana-options mt-8">
+          <div className="institutional-dana-grid">
+            <article className="institution-panel dana-choice dana-choice-pix"><QrCode size={27} aria-hidden="true"/><h3 className="display text-3xl">Pix</h3><p>{texts.institutionalPixText}</p>
+              {institution.pixEnabled&&institution.pix?<div className="dana-pix-detail"><span className="text-sm text-muted">Chave CNPJ</span><strong className="dana-pix-number">{institution.pix}</strong><span className="text-sm">Instituto Zen-Budista de Goiás · Cora</span><CopyPix pix={institution.pix}/>{institution.pixCopyPaste&&<><CopyPix pix={institution.pixCopyPaste} fullCode/>{institution.pixQrImage&&<Image src={institution.pixQrImage} alt="QR Code Pix oficial do Instituto" width={240} height={240} unoptimized className="pix-qr"/>}</>}<p className="text-sm text-muted">Confira o nome e o CNPJ do destinatário no aplicativo bancário antes de confirmar.</p></div>:contactLink(paymentMessage)&&<a className="cta" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">Solicitar chave Pix <ArrowUpRight size={16}/></a>}
+            </article>
+            <article className="institution-panel dana-choice"><CalendarDays size={27} aria-hidden="true"/><h3 className="display text-3xl">Boleto mensal</h3><p>{texts.institutionalBoletoText}</p><a className="cta" href={ENUVES_URL} target="_blank" rel="noopener noreferrer">Cadastrar no Enuves <ArrowUpRight size={16}/></a></article>
+            <article className="institution-panel dana-choice"><CreditCard size={27} aria-hidden="true"/><h3 className="display text-3xl">Cartão de crédito</h3><p>{texts.institutionalCardText}</p>{contactLink(paymentMessage)&&<a className="text-link" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Falar pelo WhatsApp <ArrowUpRight size={16}/></a>}</article>
+          </div>
+          <article className="dana-membership-note"><div><h3 className="display text-3xl">Deseja se associar?</h3><p>{texts.institutionalMembershipText}</p></div><Link className="text-link" href="/associados">Área dos associados <ArrowRight size={18}/></Link></article>
+        </div>:<>
         <div className="mt-8 donation-grid">
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Pix</h3>
