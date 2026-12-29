@@ -15,7 +15,7 @@ const groups:{id:string;title:string;Icon:typeof FileText;fields:TextKey[]}[]=[
  {id:"comunidade",title:"Página Comunidade",Icon:FileText,fields:["heroLocation","heroDescription","quote","historyHeading","historyLead","introduction","milestone","invitation","galleryHeading","areasHeading"]},
  {id:"visita",title:"Visitação e localização",Icon:MapPin,fields:["visitHeading","visitIntro","scheduleHeading","locationHeading","address","mapUrl","directionsButton","visitButton","visitMessage"]},
  {id:"dana",title:"Dāna e contribuições",Icon:Heart,fields:["danaTitle","danaSubtitle","danaDescription","danaButton","danaParagraph1","danaParagraph2","danaParagraph3","danaShare1","danaShare2","danaShare3","donationMethodsTitle","donationMethodsDescription","donationBoletoDescription","donationSingleTitle","donationSingleDescription","donationMonthlyTitle","donationMonthlyDescription","donationMonthlyButton","donationMonthlyMessage","donationContactMessage","danaClosing"]},
- {id:"contato",title:"Contato e associação pelo Enuves",Icon:MapPin,fields:["contactTitle","contactIntro","instagramHandle","enuvesIntro","enuvesButton","enuvesStepData","enuvesStepCategory","enuvesAppText","enuvesDanaText"]},
+ {id:"contato",title:"Contato e associação pelo Enuves",Icon:MapPin,fields:["contactTitle","contactIntro","instagramHandle","enuvesIntro","enuvesButton","enuvesStepData","enuvesStepCategory","enuvesAppText","membershipDanaText","enuvesDanaText"]},
  {id:"loja",title:"Loja e associados",Icon:ShoppingBag,fields:["shopTitle","shopDescription","shopButton","shopEmpty","memberTitle","memberDescription","memberButton"]},
 ];
 export default async function ContentAdmin({searchParams}:{searchParams:Promise<{status?:string}>}){
@@ -25,7 +25,7 @@ export default async function ContentAdmin({searchParams}:{searchParams:Promise<
  const {texts,uploadedMedia}=content;
  const visibleGroups=groups.filter(g=>!institutionalMode()||g.id!=="loja");
  const editable=new Set(visibleGroups.flatMap(g=>g.fields));
- const long=(key:TextKey)=>/Description|Paragraph|Share|Closing|^introduction$|^milestone$|^invitation$|Intro$|Message$|^enuvesStep|^enuvesAppText$|^enuvesDanaText$/.test(key);
+ const long=(key:TextKey)=>/Description|Paragraph|Share|Closing|^introduction$|^milestone$|^invitation$|Intro$|Message$|^enuvesStep|^enuvesAppText$|^enuvesDanaText$|^membershipDanaText$/.test(key);
  const bundled:Media[]=bundledGallery.map(p=>{const settings=content.gallery.find(g=>g.id===p.id)||defaultGallerySettings.find(g=>g.id===p.id)!;return {id:"bundled-"+p.id,path:p.id+".webp",kind:"gallery",alt:settings.alt,caption:settings.caption,width:p.width,height:p.height,position:settings.position,url:"/media/sangha/"+p.id+".webp"};});
  return <section className="shell py-12 cms-page">
   <div className="cms-top"><div><Link href="/admin" className="text-link inline-flex items-center gap-2"><ArrowLeft size={16}/> Administração</Link><h1 className="display text-5xl mt-5">Editor do site</h1><p className="mt-3 text-muted">Atualize o conteúdo sem alterar o código.</p></div><Link href="/" className="cta" target="_blank" rel="noopener noreferrer">Ver site <ExternalLink size={16}/></Link></div>

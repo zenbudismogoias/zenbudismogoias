@@ -22,8 +22,9 @@ test("navegação institucional com contato, Dana e Enuves; sem loja",async()=>{
 test("associação pública orienta formulário, aplicativo e doações",async()=>{
  const response=await request("/associados");assert.equal(response.status,200);
  const html=await response.text();
- for(const s of ["https://www.enuv.es/Uy7I8yi","Associado(a)","com.enuves.tech","Dana (Generosidade)","Quero me associar ao templo"])assert.ok(html.includes(s),s);
- assert.doesNotMatch(html,/name="password"/);
+ for(const s of ["https://www.enuv.es/Uy7I8yi","Associado(a)","com.enuves.tech","Acessar Dāna","Quero me associar ao templo"])assert.ok(html.includes(s),s);
+ assert.doesNotMatch(html,/name="password"|Você será direcionado ao Enuves|Dana \(Generosidade\)/);
+ assert.match(html,/href="\/dana"/);assert.match(html,/href="https:\/\/wa.me\/5562996142536/);
 });
 test("Dana orienta Enuves e contato sem checkout",async()=>{
  const html=await (await request("/dana")).text();assert.match(html,/Acessar Dāna no Enuves/);assert.doesNotMatch(html,/Continuar com cartão/);
@@ -39,6 +40,14 @@ test("rotas da loja e ingresso indisponíveis; APIs de cobrança bloqueadas",asy
 test("login institucional não permite cadastro público",async()=>{
  const html=await (await request("/entrar?modo=cadastro")).text();
  assert.match(html,/Administração/);assert.doesNotMatch(html,/Primeiro acesso · Criar cadastro|Criar cadastro<\/button>/);
+});
+test("rodapé oferece navegação, contatos, privacidade e administração protegida",async()=>{
+ const html=await(await request("/")).text();
+ assert.match(html,/class="site-footer"/);assert.match(html,/Acesso administrativo/);
+ assert.match(html,/href="\/admin"/);assert.match(html,/href="\/legal\/privacidade"/);
+ assert.match(html,/instagram.com\/zenbudismogoiania/);
+ const admin=await request("/admin");assert.equal(admin.status,307);
+ assert.match(admin.headers.get("location"),/\/entrar/);
 });
 test("modo completo limitado a ambiente autorizado",async()=>{
  const {institutionalMode}=await import("../src/lib/test-access.ts");
