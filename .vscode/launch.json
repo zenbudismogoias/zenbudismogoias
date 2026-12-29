@@ -11,6 +11,7 @@
       "envFile": "${workspaceFolder}/.env.development.local",
       "env": {
         "NODE_ENV": "development",
+        "IZG_SITE_MODE": "desenvolvimento",
         "NEXT_PUBLIC_SITE_URL": "http://127.0.0.1:3001",
         "NEXT_PUBLIC_SUPABASE_URL": "https://hvqrefmnfnxpyypljeat.supabase.co",
         "MERCADO_PAGO_TEST_ENABLED": "false",

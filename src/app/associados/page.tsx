@@ -1,3 +1,5 @@
+import {institutionalMode} from "@/lib/test-access";
+import {MembershipInstructions} from "@/components/membership-instructions";
 import {LegalLinks} from "@/components/legal-links";
 import Link from "next/link";
 import { requireMember } from "@/lib/supabase/access";
@@ -5,6 +7,7 @@ import { saveProfile } from "./actions";
 import { logout } from "@/app/entrar/actions";
 const labels:Record<string,string>={pending:"Aguardando validação",active:"Associado ativo",inactive:"Cadastro inativo"};
 export default async function Associados({searchParams}:{searchParams:Promise<{status?:string}>}) {
+  if(institutionalMode())return <MembershipInstructions/>;
   const {db,user}=await requireMember();
   const {status}=await searchParams;
   const [{data:profile,error},{data:admin}]=await Promise.all([db.from("member_profiles").select("full_name,phone,membership_status").eq("user_id",user.id).maybeSingle(),db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle()]);

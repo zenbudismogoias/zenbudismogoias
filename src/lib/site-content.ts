@@ -1,4 +1,5 @@
 import "server-only";
+import {heroSlidesSchema,defaultHeroSlide,type HeroSlide} from "./hero-photo";
 import { cache } from "react";
 import { z } from "zod";
 import { donationSchema, donationDefaults } from "./donation-config";
@@ -29,6 +30,11 @@ export const defaults = {
   danaShare2:"Com maior disponibilidade, ofereço recursos em apoio às atividades do Templo, que possibilitam a participação de outras pessoas com menor margem.",
   danaShare3:"Com menor disponibilidade, ainda assim, consigo colaborar com a comunidade.",
   danaClosing:"Sua contribuição sustentará o Instituto Zen-Budista de Goiás – IZG e o Templo Yūkō-Ji.",
+  navContact:"Contato",contactTitle:"Contato",contactIntro:"Entre em contato com a comunidade, tire suas dúvidas e acompanhe nossas atividades.",instagramHandle:"zenbudismogoiania",
+  enuvesIntro:"Faça parte da comunidade do Templo Yūkō-Ji. O cadastro de praticantes e associados é realizado pela plataforma Enuves.",enuvesButton:"Quero me associar ao templo",
+  enuvesStepData:"Preencha o formulário com seus dados pessoais.",enuvesStepCategory:"Se desejar requerer sua associação, marque a categoria “Associado(a)” e aguarde o contato de confirmação após a análise do cadastro.",
+  enuvesAppText:"Faça o download e instale o aplicativo Enuves para acompanhar sua participação na comunidade.",
+  enuvesDanaText:"Para doações recorrentes ou esporádicas, utilize as informações da tela inicial da plataforma, no botão “Dana (Generosidade)”. Se preferir, entre em contato pelo WhatsApp para solicitar QR Code, boleto ou verificar outras formas de contribuição.",
   shopEmpty:"O catálogo será disponibilizado após o cadastro e revisão dos produtos.",
   navCommunity:"A comunidade", navDana:"Dāna", navShop:"Loja", navMembers:"Área dos associados",
   footerLocation:"Goiânia, Goiás", footerContact:"Fale conosco", footerDonate:"Apoie a comunidade",
@@ -52,6 +58,7 @@ export const labels:Record<TextKey,string> = {
  galleryHeading:"Título da galeria",galleryEmpty:"Mensagem da galeria vazia",visitHeading:"Título da visitação",visitIntro:"Texto de visitação",scheduleHeading:"Título da agenda",address:"Endereço completo",mapUrl:"Link do mapa (HTTPS)",
  areasHeading:"Título dos acessos",shopTitle:"Título da loja",shopDescription:"Descrição da loja na entrada",shopButton:"Botão da loja",danaTitle:"Título de Dāna",danaDescription:"Descrição de Dāna na entrada",danaButton:"Botão de Dāna",memberTitle:"Título da área dos associados",memberDescription:"Descrição dos associados",memberButton:"Botão de associados",
  danaSubtitle:"Subtítulo Dāna",danaParagraph1:"Dāna – primeiro parágrafo",danaParagraph2:"Dāna – segundo parágrafo",danaParagraph3:"Dāna – terceiro parágrafo",danaShare1:"Partilha 1",danaShare2:"Partilha 2",danaShare3:"Partilha 3",danaClosing:"Encerramento Dāna",shopEmpty:"Mensagem de catálogo vazio",
+ navContact:"Menu · contato",contactTitle:"Título de contato",contactIntro:"Introdução de contato",instagramHandle:"Instagram (usuário sem @)",enuvesIntro:"Enuves · introdução",enuvesButton:"Enuves · botão de associação",enuvesStepData:"Enuves · preenchimento dos dados",enuvesStepCategory:"Enuves · solicitação de associação",enuvesAppText:"Enuves · aplicativo",enuvesDanaText:"Enuves · doações",
  navCommunity:"Menu · comunidade",navDana:"Menu · Dāna",navShop:"Menu · loja",navMembers:"Menu · associados",
  footerLocation:"Cidade no rodapé",footerContact:"Link de contato no rodapé",footerDonate:"Link para contribuição no rodapé",
  seoTitle:"Título da aba do navegador",seoDescription:"Descrição do site para busca e compartilhamento",
@@ -59,12 +66,12 @@ export const labels:Record<TextKey,string> = {
  donationMethodsTitle:"Título das formas de contribuição",donationMethodsDescription:"Orientação sobre contribuições",donationBoletoDescription:"Orientação sobre boleto",donationSingleTitle:"Título · contribuição única",donationSingleDescription:"Texto · contribuição única",donationMonthlyTitle:"Título · contribuição mensal",donationMonthlyDescription:"Texto · contribuição mensal",donationMonthlyButton:"Botão · contribuição mensal",donationMonthlyMessage:"Mensagem automática · contribuição mensal",donationContactMessage:"Mensagem automática · dúvidas sobre contribuição",donationContactIntro:"Texto de contato em Dāna",donationCancelIntro:"Texto sobre cancelamento de contribuição"
 };
 const keys=Object.keys(defaults) as TextKey[];
-export const textSchema=z.object(Object.fromEntries(keys.map(key=>[key,(key==="mapUrl"?z.url().refine(v=>v.startsWith("https://")):z.string().trim().min(1).max(7000)).default(defaults[key])]) ) as unknown as Record<TextKey,z.ZodType<string>>);
+export const textSchema=z.object(Object.fromEntries(keys.map(key=>[key,(key==="mapUrl"?z.url().refine(v=>v.startsWith("https://")):key==="instagramHandle"?z.string().regex(/^[a-zA-Z0-9_.]{1,30}$/):z.string().trim().min(1).max(7000)).default(defaults[key])]) ) as unknown as Record<TextKey,z.ZodType<string>>);
 export const scheduleSchema=z.array(z.object({day:z.string().trim().min(1).max(70), title:z.string().trim().min(1).max(150),sessions:z.array(z.object({time:z.string().trim().min(1).max(35),activity:z.string().trim().min(1).max(140)})).min(1).max(12),detail:z.string().trim().max(400).optional(),beginner:z.boolean().optional()})).max(20);
 const gallerySettingsSchema=z.array(z.object({id:z.string().refine(id=>bundledGallery.some(photo=>photo.id===id)),enabled:z.boolean(),alt:z.string().trim().min(1).max(200),caption:z.string().max(300),position:z.number().int().min(0).max(10000)})).max(bundledGallery.length).refine(rows=>new Set(rows.map(row=>row.id)).size===rows.length).default(defaultGallerySettings);
 const mediaChoice=z.string().max(70).refine(v=>v==="auto"||v==="none"||/^bundled-[a-z0-9-]+$/.test(v)||z.uuid().safeParse(v).success);
-const defaultVisuals={hero:"auto",entrance:"auto",symbol:"auto",hiddenUploaded:[] as string[]};
-const visualsSchema=z.object({hero:mediaChoice,entrance:mediaChoice,symbol:mediaChoice,hiddenUploaded:z.array(z.uuid()).max(500)}).default(defaultVisuals);
+const defaultVisuals={hero:"auto",entrance:"auto",symbol:"auto",hiddenUploaded:[] as string[],heroSlides:[] as HeroSlide[]};
+const visualsSchema=z.object({hero:mediaChoice,entrance:mediaChoice,symbol:mediaChoice,hiddenUploaded:z.array(z.uuid()).max(500),heroSlides:heroSlidesSchema.default([])}).default(defaultVisuals);
 export const contentSchema=z.object({texts:textSchema,schedule:scheduleSchema,gallery:gallerySettingsSchema,visuals:visualsSchema,donations:donationSchema.default(donationDefaults)});
 export type EditableContent=z.infer<typeof contentSchema>;
 export type Media={id:string;path:string;kind:"gallery"|"logo";alt:string;caption:string;width:number;height:number;position:number;url:string};
@@ -82,23 +89,29 @@ function chooseVisuals(media:Media[],visuals:EditableContent["visuals"]){
  const entrancePhoto=choose(visuals.entrance,gallery,gallery.find(isEntrancePhoto));
  const heroCandidates=gallery.filter(m=>m.id!==entrancePhoto?.id);
  const heroPhoto=choose(visuals.hero,heroCandidates,heroCandidates.find(m=>m.id==="bundled-sangha-jardim")||heroCandidates.find(m=>!isEntrancePhoto(m)));
+ const selectedSlides=visuals.heroSlides.flatMap(settings=>{
+   const photo=heroCandidates.find(m=>m.id===settings.id);
+   return photo?[{photo,settings}]:[];
+ });
+ const autoExtra=visuals.hero==="auto"&&heroPhoto?heroCandidates.find(m=>m.id==="bundled-encontro-sangha"&&m.id!==heroPhoto.id):undefined;
+ const heroSlides=selectedSlides.length?selectedSlides:heroPhoto?[{photo:heroPhoto,settings:defaultHeroSlide(heroPhoto.id)},...(autoExtra?[{photo:autoExtra,settings:defaultHeroSlide(autoExtra.id)}]:[])]:[];
  const symbols=media.filter(m=>m.kind==="logo");
  const symbol=choose(visuals.symbol,symbols,symbols[0]);
- return {heroPhoto,entrancePhoto,logo:visuals.symbol==="none"?null:symbol?.url||"/izg-logo.webp"};
+ return {heroPhoto:heroSlides[0]?.photo,heroSlides,entrancePhoto,logo:visuals.symbol==="none"?null:symbol?.url||"/izg-logo.webp"};
 }
-export const getSiteContent=cache(async ():Promise<EditableContent & {media:Media[];uploadedMedia:Media[];logo:string|null;configured:boolean;revision:string;heroPhoto:Media|undefined;entrancePhoto:Media|undefined}>=>{
+export const getSiteContent=cache(async ():Promise<EditableContent & {media:Media[];uploadedMedia:Media[];logo:string|null;configured:boolean;revision:string;heroPhoto:Media|undefined;heroSlides:{photo:Media;settings:HeroSlide}[];entrancePhoto:Media|undefined}>=>{
  const initialMedia=bundledMedia(fallbackContent.gallery);
  const base={...fallbackContent,media:initialMedia,uploadedMedia:[] as Media[],configured:false,revision:"",...chooseVisuals(initialMedia,fallbackContent.visuals)};
  if(!isConfigured())return base;
  try {
   const db=await createServerSupabase();
   const [settings,images]=await Promise.all([db.from("site_content").select("content,updated_at").eq("key","site").maybeSingle(),db.from("site_media").select("id,path,kind,alt,caption,width,height,position").order("position").order("created_at",{ascending:false})]);
-  if(settings.error||images.error) return {...base,media:[],heroPhoto:undefined,entrancePhoto:undefined};
+  if(settings.error||images.error) return {...base,media:[],heroPhoto:undefined,heroSlides:[],entrancePhoto:undefined};
   const parsed=contentSchema.safeParse(settings.data?.content);
   const uploadedMedia=(images.data||[]).map(row=>({...row,url:db.storage.from("izg-site-media").getPublicUrl(row.path).data.publicUrl})) as Media[];
   const content=parsed.success?parsed.data:fallbackContent;
   const media=[...uploadedMedia.filter(m=>!content.visuals.hiddenUploaded.includes(m.id)),...bundledMedia(content.gallery)].sort((a,b)=>a.position-b.position);
   const chosen=chooseVisuals(media,content.visuals);
   return {...content,media,uploadedMedia,...chosen,configured:true,revision:settings.data?.updated_at||""};
- }catch{return {...base,media:[],heroPhoto:undefined,entrancePhoto:undefined};}
+ }catch{return {...base,media:[],heroPhoto:undefined,heroSlides:[],entrancePhoto:undefined};}
 });

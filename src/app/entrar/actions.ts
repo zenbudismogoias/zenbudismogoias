@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/access";
 import {currentDocuments,matchesOnboarding} from "@/lib/legal";
-import {internalTestAccess,TEST_ADMIN_EMAIL} from "@/lib/test-access";
+import {internalTestAccess,TEST_ADMIN_EMAIL,institutionalMode} from "@/lib/test-access";
 const credentials=z.object({email:z.email(),password:z.string().min(1).max(128)});
 const newCredentials=credentials.extend({password:z.string().min(10).max(128)});
 export async function login(form:FormData) {
@@ -17,9 +17,11 @@ export async function login(form:FormData) {
   const {data:{user}}=await db.auth.getUser();
   if(user && internalTestAccess()) await db.rpc("bootstrap_test_admin");
   const {data:admin}=user?await db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle():{data:null};
+  if(institutionalMode()&&!admin){await db.auth.signOut();redirect("/entrar?status=restricted");}
   redirect(admin?"/admin":"/associados");
 }
 export async function register(form:FormData) {
+  if(institutionalMode())redirect("/associados");
   if(!isConfigured()) redirect("/entrar?status=config");
   const test=internalTestAccess();
   if(!test&&!matchesOnboarding(form,await currentDocuments()))redirect("/entrar?modo=cadastro&status=legal");

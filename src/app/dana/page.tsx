@@ -1,3 +1,5 @@
+import {institutionalMode} from "@/lib/test-access";
+import {ENUVES_URL} from "@/components/membership-instructions";
 import Image from "next/image";
 import { DonationAmount } from "@/components/donation-amount";
 import type { Metadata } from "next";
@@ -27,6 +29,7 @@ export default async function Dana() {
       <div className="shell py-14 md:py-20">
         <h2 className="display text-4xl md:text-5xl">{texts.donationMethodsTitle}</h2>
         <p className="mt-4 max-w-xl text-muted">{texts.donationMethodsDescription}</p>
+        {institutionalMode()?<article className="institution-panel mt-8"><h3 className="display text-3xl">Contribua pelo Enuves</h3><p>{texts.enuvesDanaText}</p><div className="flex flex-wrap gap-4"><a className="cta" href={ENUVES_URL} target="_blank" rel="noopener noreferrer">Acessar Dāna no Enuves</a>{contactLink(paymentMessage)&&<a className="text-link" href={contactLink(paymentMessage)!} target="_blank" rel="noopener noreferrer">Solicitar orientação sobre contribuição pelo WhatsApp</a>}</div></article>:<>
         <div className="mt-8 donation-grid">
           <article className="border border-[var(--line)] bg-paper p-6 md:p-8">
             <h3 className="display text-3xl">Pix</h3>
@@ -55,7 +58,7 @@ export default async function Dana() {
           <article className="border-t border-[var(--line)] py-7"><h3 className="display text-3xl">{texts.donationSingleTitle}</h3><p className="mt-3 text-muted">{texts.donationSingleDescription}</p></article>
           <article className="border-t border-[var(--line)] py-7"><h3 className="display text-3xl">{texts.donationMonthlyTitle}</h3><p className="mt-3 text-muted">{texts.donationMonthlyDescription}</p>{contactLink(monthlyMessage) && <a className="cta mt-5" href={contactLink(monthlyMessage)!} target="_blank" rel="noopener noreferrer">{texts.donationMonthlyButton}</a>}</article>
         </div>
-        <p className="mt-5 text-sm text-muted">Confira o nome do Instituto no aplicativo bancário antes de confirmar sua transferência.</p>
+        <p className="mt-5 text-sm text-muted">Confira o nome do Instituto no aplicativo bancário antes de confirmar sua transferência.</p></>}
       </div>
     </section>
     <section className="shell max-w-4xl py-12 md:py-16">

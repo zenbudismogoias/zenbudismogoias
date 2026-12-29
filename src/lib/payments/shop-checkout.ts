@@ -1,10 +1,11 @@
 import "server-only";
+import {institutionalMode} from "@/lib/test-access";
 import {MercadoPagoConfig,Preference,Payment} from "mercadopago";
 import {createHmac,timingSafeEqual} from "node:crypto";
 import {z} from "zod";
 export function checkoutEnabled(){
   const url=process.env.NEXT_PUBLIC_SITE_URL;
-  return process.env.IZG_STORE_ENV==="homologacao" && process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/,"")==="https://hvqrefmnfnxpyypljeat.supabase.co" && process.env.MERCADO_PAGO_TEST_ENABLED==="true" && !!process.env.MERCADO_PAGO_ACCESS_TOKEN?.startsWith("TEST-") && !!process.env.MERCADO_PAGO_WEBHOOK_SECRET && !!process.env.SUPABASE_SERVICE_ROLE_KEY && !!url && url.startsWith("https://");
+  return !institutionalMode() && process.env.IZG_STORE_ENV==="homologacao" && process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/,"")==="https://hvqrefmnfnxpyypljeat.supabase.co" && process.env.MERCADO_PAGO_TEST_ENABLED==="true" && !!process.env.MERCADO_PAGO_ACCESS_TOKEN?.startsWith("TEST-") && !!process.env.MERCADO_PAGO_WEBHOOK_SECRET && !!process.env.SUPABASE_SERVICE_ROLE_KEY && !!url && url.startsWith("https://");
 }
 function client(){
   if(!checkoutEnabled())throw new Error("Checkout de teste indisponível.");

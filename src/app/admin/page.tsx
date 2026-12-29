@@ -1,3 +1,4 @@
+import {institutionalMode} from "@/lib/test-access";
 import Link from "next/link";
 import Image from "next/image";
 import {demoCatalog,demoProductImage} from "@/lib/catalog-demo";
@@ -8,6 +9,7 @@ const brl=(cents:number)=>new Intl.NumberFormat("pt-BR",{style:"currency",curren
 export default async function Admin({searchParams}:{searchParams:Promise<{status?:string}>}){
   const {db}=await requireAdmin();
   const {status}=await searchParams;
+  if(institutionalMode())return <section className="shell py-16"><h1 className="display text-5xl">Administração do site</h1><p className="mt-4 text-muted">Gerencie o conteúdo institucional, as imagens e as informações de contribuição.</p><div className="mt-8 flex flex-wrap gap-4"><Link href="/admin/conteudo" className="cta">Editar conteúdo e fotos</Link><Link href="/admin/dana" className="cta">Configurar Dāna</Link><Link href="/admin/privacidade" className="text-link">Privacidade</Link><form action={logout}><button className="text-link">Sair</button></form></div></section>;
   const [cats,prods,vars,moves,memberCount]=await Promise.all([
     db.from("shop_categories").select("id,name").order("name"),
     db.from("shop_products").select("id,name,published,description,category_id").order("name"),

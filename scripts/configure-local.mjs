@@ -18,6 +18,7 @@ const settings = {
   IZG_ADMIN_SETUP_EMAIL:"zenbudismogoiania@gmail.com",
   IZG_REGISTRATION_ENABLED:"false",
   IZG_DEMO_CATALOG_ENABLED:"true",
+  IZG_SITE_MODE:"desenvolvimento",
   IZG_STORE_ENV:"homologacao",
   MERCADO_PAGO_TEST_ENABLED:"false",
   MERCADO_PAGO_ACCESS_TOKEN:"",

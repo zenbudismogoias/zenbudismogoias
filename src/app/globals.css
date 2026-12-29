@@ -317,3 +317,40 @@ body { font-family:"DM Sans",Arial,sans-serif; }
 
 body:has(.cms-save-bar) .whatsapp-float{bottom:7rem;}
 @media(max-width:600px){body:has(.cms-save-bar) .whatsapp-float{bottom:10rem;}}
+
+/* Institutional launch and editorial photo album */
+.home-card-grid--institutional{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-card-grid--institutional>article:last-child{grid-column:auto}
+.institution-page{padding-block:clamp(3rem,7vw,6rem)}
+.institution-intro{max-width:760px;margin-bottom:2.5rem;display:grid;gap:1.2rem;justify-items:start}
+.institution-intro>p:not(.kicker){font-size:1.12rem;line-height:1.7;color:var(--muted)}
+.institution-panels{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1rem;align-items:stretch}
+.contact-panels{grid-template-columns:repeat(3,minmax(0,1fr))}
+.institution-panel{padding:clamp(1.4rem,3vw,2.2rem);border:1px solid var(--line);border-radius:.6rem;background:var(--paper,#f8f7f4);display:flex;flex-direction:column;gap:1rem;align-items:flex-start;min-width:0}
+.institution-panel>svg{color:var(--accent)}
+.institution-panel>p,.institution-panel>address,.membership-steps{line-height:1.7;color:var(--muted)}
+.institution-panel .text-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto}
+.membership-steps{padding-left:1.4rem;list-style:decimal;display:grid;gap:.8rem}
+.visit-map-panel{min-width:0;display:flex;flex-direction:column;background:#f1eee9;color:#181818}
+.visit-map-panel .visit-map{flex:1;min-height:360px;background:#f5f4f0;color-scheme:light}
+.visit-map-panel>a{padding:1rem 1.25rem;display:flex;align-items:center;gap:.5rem;background:#fff;color:#181818}
+.hero-album-stage{position:relative;isolation:isolate}
+.hero-photo-frame{aspect-ratio:4/3;overflow:hidden;background:#282624;width:100%;position:relative;border-radius:.4rem}
+.hero-photo-frame img,.community-hero-photo .hero-photo-frame img{aspect-ratio:auto;object-fit:cover;display:block;width:100%;height:100%;max-width:none;transform-origin:center}
+.album-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#181818c9;color:white;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff66}
+.album-prev{left:12px}.album-next{right:12px}
+.album-meta{display:flex;align-items:center;justify-content:space-between;background:#272624;gap:.5rem;color:white}
+.album-meta figcaption{background:none}
+.album-controls{padding-right:.65rem;display:flex;align-items:center;gap:.35rem;white-space:nowrap;font-size:.8rem}
+.album-controls button,.album-edit-actions button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid currentColor;border-radius:.3rem}
+.album-editor{display:grid;gap:1rem;border:1px solid var(--line);padding:1rem}
+.album-add,.album-edit-card{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.album-add{align-items:end;grid-template-columns:1fr auto}
+.album-edit-card{padding:1rem;border:1px solid var(--line)}
+.album-adjust{display:grid;gap:.65rem}
+.album-adjust label,.album-add label{display:grid;gap:.4rem;font-size:.85rem}
+.album-adjust input[type=range]{accent-color:var(--accent);padding:0;background:transparent;border:0}
+.album-edit-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.album-edit-actions button:disabled,.album-add button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:850px){.institution-panels{grid-template-columns:1fr 1fr}.institution-panels:not(.contact-panels)>article:first-child{grid-column:1/-1}}
+@media(max-width:600px){.institution-panels,.home-card-grid--institutional,.album-edit-card,.album-add{grid-template-columns:1fr}.institution-panels:not(.contact-panels)>article:first-child{grid-column:auto}.visit-map-panel .visit-map{min-height:300px}.album-arrow{width:44px;height:44px}}

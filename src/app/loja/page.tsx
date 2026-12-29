@@ -1,3 +1,5 @@
+import {notFound} from "next/navigation";
+import {institutionalMode} from "@/lib/test-access";
 import {currentDocuments} from "@/lib/legal";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -15,6 +17,7 @@ type Product={id:string;name:string;description:string;category_id?:string|null;
 type Photo={url:string;alt:string;width:number;height:number};
 
 export default async function Loja(){
+  if(institutionalMode())notFound();
   const {texts}=await getSiteContent();
   let products:Product[]=[];
   const photos=new Map<string,Photo>();

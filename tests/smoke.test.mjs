@@ -17,7 +17,7 @@ async function request(path, options = {}) {
 before(async () => {
   // Use a dedicated local server; never connect the smoke tests to a real database or payment provider.
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
-    env: { ...process.env, NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: base,
+    env: { ...process.env, NODE_ENV: "production", IZG_SITE_MODE: "desenvolvimento", NEXT_PUBLIC_SITE_URL: base,
       NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
       IZG_REGISTRATION_ENABLED: "false", IZG_ADMIN_SETUP_EMAIL: "",
       IZG_CONTACT_EMAIL: "test@example.invalid", IZG_WHATSAPP_NUMBER: fakePhone,

@@ -1,0 +1,9 @@
+# Primeira versão institucional
+
+- Em hospedagem, o modo padrão é institucional. `IZG_SITE_MODE=institucional` força essa versão inclusive na homologação. Comunidade, Dāna, Área dos associados (orientações e link Enuves), Contato e canal de privacidade são públicos. Loja, pedidos e ingresso interno não são servidos; checkout permanece bloqueado.
+- Localmente, o VS Code continua executando o portal completo com a branch develop e `IZG_SITE_MODE=desenvolvimento`. O mesmo modo pode ser habilitado somente no Render de homologação autorizado e conectado ao Supabase de testes. Não é necessário duplicar repositórios, bancos ou código.
+- A administração institucional utiliza o login restrito aos administradores verificados e as políticas vigentes de acesso do banco. Desabilitar cadastro público no Supabase de produção e provisionar o administrador autorizado com as aprovações necessárias antes de publicar. Não alterar dados reais nem promover minutas jurídicas sem revisão.
+- O editor de conteúdo permite até oito fotos na abertura; zoom, posição, rotação e efeitos são salvos no JSON de conteúdo existente. Não há migração de esquema. A galeria evita repetir fotos usadas na abertura. O mapa é incorporado a partir do endereço cadastrado e possui link externo alternativo.
+- O primeiro link do Enuves e o link do aplicativo foram fornecidos pela equipe. Doações são orientadas pelo Enuves e WhatsApp nesta versão; sem checkout de cartão.
+- Domínios: definir um principal e configurar o secundário para redirecionar em HTTPS com 301/308, inclusive caminhos. Verificar o limite de domínios e custos antes de configurar; não comprar registros nem alterar DNS sem aprovação.
+- Testes: `npm run check`, `npm run test:smoke` e `node --test tests/institutional.test.mjs` localmente. GitHub Actions não deve rodar automaticamente; o deploy de produção depende de revisão e aprovação.

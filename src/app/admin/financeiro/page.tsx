@@ -1,11 +1,12 @@
 import Link from "next/link";
-import {requireAdmin} from "@/lib/supabase/access";
+import {requireShopAdmin} from "@/lib/supabase/access";
 import {brl,orderStatus} from "@/lib/shop-format";
 import {recordExpense,fulfill,cancelExpired} from "./actions";
 import {checkoutEnabled} from "@/lib/payments/shop-checkout";
 type Summary={paid_orders:number;pending_orders:number;review_orders:number;gross_cents:number;net_cents:number;unreconciled:number;deductions_cents:number;units_sold:number;expenses_cents:number;sales_by_product:{product_id:string;name:string;units:number;revenue_cents:number}[]};
 export default async function Financeiro({searchParams}:{searchParams:Promise<{status?:string}>}){
-  const {db}=await requireAdmin();const {status}=await searchParams;
+  const {db}=await requireShopAdmin();
+ const {status}=await searchParams;
   const [summary,orders,expenses,stock]=await Promise.all([db.rpc("shop_admin_summary"),db.from("shop_orders").select("id,status,test_mode,total_cents,net_received_cents,created_at,expires_at,provider_payment_id,fulfillment_status,shop_order_items(product_name,variant_name,quantity,unit_price_cents)").order("created_at",{ascending:false}).limit(50),db.from("shop_expenses").select("id,description,amount_cents,incurred_on").order("incurred_on",{ascending:false}).limit(50),db.from("shop_variants").select("id,sku,name,stock_quantity,reserved_quantity").order("sku").limit(200)]);
   const s=summary.data as Summary|null;
   const failed=summary.error||orders.error||expenses.error||stock.error||!s;

@@ -16,7 +16,8 @@ export async function saveContent(form:FormData){
   alt:form.get("gallery-alt-"+photo.id),caption:form.get("gallery-caption-"+photo.id)||"",
   position:Number(form.get("gallery-position-"+photo.id)),
  }));
- const visuals={hero:form.get("visual-hero"),entrance:form.get("visual-entrance"),symbol:form.get("visual-symbol"),hiddenUploaded:form.getAll("hidden-uploaded")};
+ let heroSlides:unknown;try{heroSlides=JSON.parse(String(form.get("hero-slides")||"[]"));}catch{return finish(false);}
+ const visuals={heroSlides,hero:form.get("visual-hero"),entrance:form.get("visual-entrance"),symbol:form.get("visual-symbol"),hiddenUploaded:form.getAll("hidden-uploaded")};
  const current=await getSiteContent();
  const parsed=contentSchema.safeParse({texts,schedule,gallery,visuals,donations:current.donations});
  if(!parsed.success)return finish(false);
