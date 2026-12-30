@@ -1,7 +1,7 @@
 import {institutionalMode} from "@/lib/test-access";
 import {LegalLinks} from "./legal-links";
 import Link from "next/link";
-import {ArrowUpRight,Camera,LockKeyhole,Mail,MessageCircle} from "lucide-react";
+import {ArrowUpRight,Camera,Mail,MessageCircle} from "lucide-react";
 import {getSiteContent} from "@/lib/site-content";
 import {institution,displayedPhone,whatsappLink} from "@/lib/institution";
 
@@ -34,7 +34,6 @@ export async function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <LegalLinks/>
-        <Link className="footer-admin" href="/admin" prefetch={false}><LockKeyhole size={16} aria-hidden="true"/> Acesso administrativo</Link>
       </div>
     </div>
   </footer>;

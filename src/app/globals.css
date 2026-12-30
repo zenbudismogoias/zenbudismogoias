@@ -398,3 +398,5 @@ body:has(.cms-save-bar) .whatsapp-float{bottom:7rem;}
 .dana-membership-note a{display:inline-flex;align-items:center;gap:.55rem;flex-shrink:0;min-height:44px}
 @media(max-width:850px){.institutional-dana-grid{grid-template-columns:1fr 1fr}.dana-choice-pix{grid-column:1/-1}.dana-membership-note{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.institutional-dana-grid{grid-template-columns:1fr}.dana-choice-pix{grid-column:auto}}
+
+.album-drag{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.album-drag:active{cursor:grabbing}.album-drag:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.album-drag img{pointer-events:none;-webkit-user-drag:none}

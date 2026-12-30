@@ -1,9 +1,9 @@
-import {requireIdentity} from "@/lib/supabase/access";
+import {requireStaffMfa} from "@/lib/supabase/access";
 import {privacyKinds} from "@/lib/privacy-kinds";
 import {reviewPrivacy} from "./actions";
 import Link from "next/link";
 export default async function PrivacyAdmin({searchParams}:{searchParams:Promise<{status?:string}>}){
- const {db,user}=await requireIdentity();const {status}=await searchParams;
+ const {db,user}=await requireStaffMfa("privacy");const {status}=await searchParams;
  const {data:role}=await db.from("privacy_reviewers").select("user_id").eq("user_id",user.id).maybeSingle();
  if(!role)return <section className="shell py-12"><h1 className="display text-4xl">Atendimento de privacidade</h1><p>Acesso restrito à função responsável pela privacidade.</p><Link href="/privacidade" className="text-link">Canal público</Link></section>;
  const {data,error}=await db.rpc("privacy_review_list");

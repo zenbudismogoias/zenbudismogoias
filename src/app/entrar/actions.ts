@@ -13,11 +13,11 @@ export async function login(form:FormData) {
   if(!parsed.success) redirect("/entrar?status=invalid");
   const db=await createServerSupabase();
   const {error}=await db.auth.signInWithPassword(parsed.data);
-  if(error) redirect("/entrar?status=invalid");
+  if(error) redirect(error.status===429?"/entrar?status=rate":"/entrar?status=invalid");
   const {data:{user}}=await db.auth.getUser();
   if(user && internalTestAccess()) await db.rpc("bootstrap_test_admin");
   const {data:admin}=user?await db.from("izg_admins").select("user_id").eq("user_id",user.id).maybeSingle():{data:null};
-  if(institutionalMode()&&!admin){await db.auth.signOut();redirect("/entrar?status=restricted");}
+  if(institutionalMode()&&(!admin||!user?.email_confirmed_at)){await db.auth.signOut();redirect("/entrar?status=restricted");}
   redirect(admin?"/admin":"/associados");
 }
 export async function register(form:FormData) {

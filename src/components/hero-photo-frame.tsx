@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type {Media} from "@/lib/site-content";
-import {heroEffects,type HeroSlide} from "@/lib/hero-photo";
+import {heroEffects,heroGeometry,type HeroSlide} from "@/lib/hero-photo";
 export function HeroPhotoFrame({photo,settings,priority=false}:{photo:Media;settings:HeroSlide;priority?:boolean}){
- return <div className="hero-photo-frame"><Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority={priority} unoptimized style={{objectPosition:settings.x+"% "+settings.y+"%",transformOrigin:settings.x+"% "+settings.y+"%",transform:"scale("+settings.zoom+") rotate("+settings.rotation+"deg)",filter:heroEffects[settings.effect]}}/></div>
+ const g=heroGeometry(photo.width,photo.height,settings);
+ return <div className="hero-photo-frame"><Image draggable={false} src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} priority={priority} unoptimized style={{width:g.widthPct+"%",height:g.heightPct+"%",left:"50%",top:"50%",position:"absolute",objectFit:"fill",transformOrigin:"center",transform:`translate(-50%, -50%) rotate(${settings.rotation}deg) translate(${g.shiftX}%, ${g.shiftY}%)`,filter:heroEffects[settings.effect]}}/></div>
 }

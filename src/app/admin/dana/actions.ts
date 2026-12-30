@@ -1,4 +1,5 @@
 "use server";
+import {validOtp} from "@/lib/admin-security";
 import {requireAdmin} from "@/lib/supabase/access";
 import {getSiteContent,contentSchema} from "@/lib/site-content";
 import {donationSchema} from "@/lib/donation-config";
@@ -15,6 +16,13 @@ export async function saveDonation(form:FormData){
  if((pixEnabled||transferEnabled)&&!checked)return finish(false);
  const value=(key:string)=>String(form.get(key)||"").trim();
  const raw={pixEnabled,transferEnabled,pix:value("pix"),pixCopyPaste:value("pixCopyPaste"),pixQrImage:form.get("removeQr")==="yes"?"":current.donations.pixQrImage,bank:value("bank"),agency:value("agency"),account:value("account"),suggested:value("suggested").split(",").map(Number),monthly:form.get("monthly")==="yes"};
+ const otp=form.get("otp");
+ if(!validOtp(otp))return finish(false);
+ const {data:factors,error:factorError}=await db.auth.mfa.listFactors();
+ const factor=factors?.totp[0];
+ if(factorError||!factor)return finish(false);
+ const {error:verifyError}=await db.auth.mfa.challengeAndVerify({factorId:factor.id,code:otp});
+ if(verifyError)return finish(false);
  const file=form.get("qr");
  if(raw.pixCopyPaste!==current.donations.pixCopyPaste)raw.pixQrImage="";
  if(!donationSchema.safeParse(raw).success)return finish(false);

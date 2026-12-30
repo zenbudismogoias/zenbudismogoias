@@ -44,11 +44,12 @@ test("login institucional não permite cadastro público",async()=>{
  const html=await (await request("/entrar?modo=cadastro")).text();
  assert.match(html,/Administração/);assert.doesNotMatch(html,/Primeiro acesso · Criar cadastro|Criar cadastro<\/button>/);
 });
-test("rodapé oferece navegação, contatos, privacidade e administração protegida",async()=>{
+test("rodapé não divulga administração e rota direta permanece protegida",async()=>{
  const html=await(await request("/")).text();
- assert.match(html,/class="site-footer"/);assert.match(html,/Acesso administrativo/);
- assert.match(html,/href="\/admin"/);assert.match(html,/href="\/legal\/privacidade"/);
+ assert.match(html,/class="site-footer"/);assert.doesNotMatch(html,/Acesso administrativo/);
+ assert.doesNotMatch(html,/href="\/admin"/);assert.match(html,/href="\/legal\/privacidade"/);
  assert.match(html,/instagram.com\/zenbudismogoiania/);
+ for(const path of ["/admin/verificacao","/admin/auditoria","/admin/dana","/admin/conteudo"]){const protectedResponse=await request(path);assert.equal(protectedResponse.status,307,path);assert.match(protectedResponse.headers.get("location"),/\/entrar/);}
  const admin=await request("/admin");assert.equal(admin.status,307);
  assert.match(admin.headers.get("location"),/\/entrar/);
 });

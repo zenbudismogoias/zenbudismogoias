@@ -4,7 +4,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   experimental: {serverActions:{bodySizeLimit:'6mb'}},
   async headers() {
-    return [{source: "/:path*",headers:[
+    return [{source:"/admin/:path*",headers:[{key:"Cache-Control",value:"private, no-store"},{key:"X-Robots-Tag",value:"noindex, nofollow"}]},{source:"/entrar",headers:[{key:"Cache-Control",value:"private, no-store"},{key:"X-Robots-Tag",value:"noindex, nofollow"}]},{source: "/:path*",headers:[
       {key:"X-Content-Type-Options",value:"nosniff"},
       {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
       {key:"X-Frame-Options",value:"DENY"},
