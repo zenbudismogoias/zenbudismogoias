@@ -1,0 +1,33 @@
+name: Validação IZG
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, TypeScript e build
+    # Bloqueado por padrão: somente após confirmação de orçamento zero e autorização.
+    if: ${{ github.event.repository.private == false && vars.IZG_FREE_CI_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: ''
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ''
+      IZG_CONTACT_EMAIL: test@example.invalid
+      IZG_WHATSAPP_NUMBER: '5500000000000'
+      IZG_REGISTRATION_ENABLED: 'false'
+      MERCADO_PAGO_TEST_ENABLED: 'false'
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3107
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run check
+      - name: Testes funcionais HTTP (smoke)
+        run: npm run test:smoke

@@ -1,0 +1,8 @@
+import Link from "next/link";
+import {requireAdmin} from "@/lib/supabase/access";
+export const dynamic="force-dynamic";
+export default async function AuditPage(){
+ const {db}=await requireAdmin();
+ const {data,error}=await db.from("izg_admin_audit").select("id,actor_id,resource,action,occurred_at").order("occurred_at",{ascending:false}).limit(100);
+ return <section className="shell max-w-4xl py-14"><Link href="/admin" className="text-link">Voltar à administração</Link><h1 className="display text-5xl mt-5">Histórico de alterações</h1><p className="text-muted mt-4">Registros das alterações do site, imagens e contribuições. Dados financeiros, senhas e códigos não aparecem no histórico.</p>{error?<p role="alert" className="mt-6">O histórico ainda não está disponível neste ambiente.</p>:<div className="mt-6 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-3">Data e hora</th><th className="p-3">Área</th><th className="p-3">Ação</th><th className="p-3">Identificador da conta</th></tr></thead><tbody>{data?.map(r=><tr key={r.id} className="border-t border-[var(--line)]"><td className="p-3">{new Date(r.occurred_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}</td><td className="p-3">{r.resource==='site_media'?'Imagens':r.action==='contribuicoes'?'Dāna':'Conteúdo'}</td><td className="p-3">{({insert:'Inclusão',update:'Atualização',delete:'Exclusão',contribuicoes:'Configuração financeira'} as Record<string,string>)[r.action]||r.action}</td><td className="p-3 font-mono break-all">{r.actor_id||'Operação técnica'}</td></tr>)}</tbody></table>{!data?.length&&<p className="mt-4">Nenhuma alteração registrada desde a ativação.</p>}</div>}</section>;
+}

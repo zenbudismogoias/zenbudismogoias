@@ -4,11 +4,13 @@
   "description": "Site institucional e loja do Instituto Zen-Budista de Goiás",
   "scripts": {
     "dev": "next dev",
+    "dev:local": "next dev --hostname 127.0.0.1 --port 3001",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "test:smoke": "node --test tests/smoke.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

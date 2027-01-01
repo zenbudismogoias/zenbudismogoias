@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Camera, Clock, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { getSiteContent } from "@/lib/site-content";
 import { contactLink } from "@/lib/institution";
 
@@ -12,31 +12,30 @@ export async function CommunityHistory() {
     </div>
     <div className="history-copy">
       {texts.introduction.split(/\n\s*\n/).map((paragraph,index)=><p key={index} className="whitespace-pre-line">{paragraph}</p>)}
-      <div className="history-milestone">
-        <span className="milestone-year">{texts.milestoneYear}</span>
-        <div><h3 className="display milestone-title">{texts.milestoneTitle}</h3><p className="milestone-copy">{texts.milestone}</p></div>
-      </div>
+      <p>{texts.milestone}</p>
       <p>{texts.invitation}</p>
     </div>
   </section>;
 }
 
 export async function CommunityGallery() {
-  const {texts,media}=await getSiteContent();
-  const photos=media.filter(m=>m.kind==="gallery");
-  return <section className={photos.length ? "gallery-section" : "gallery-section gallery-is-empty"} id="galeria" aria-labelledby="gallery-heading">
+  const {texts,media,heroSlides,entrancePhoto}=await getSiteContent();
+  const photos=media.filter(m=>m.kind==="gallery"&&m.id!==entrancePhoto?.id&&!heroSlides.some(slide=>slide.photo.id===m.id));
+  if (!photos.length) return null;
+  return <section className="gallery-section" id="galeria" aria-labelledby="gallery-heading">
     <div className="shell">
       <h2 id="gallery-heading" className="display section-title">{texts.galleryHeading}</h2>
-      {photos.length ? <div className="gallery-grid">
-        {photos.map(photo => <figure key={photo.url} className="gallery-image"><Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} unoptimized/>{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>)}
-      </div> : <div className="gallery-empty"><Camera strokeWidth={1.35} size={40} aria-hidden="true"/><p>{texts.galleryEmpty}</p></div>}
+      <div className="gallery-grid editorial-gallery">
+        {photos.map(photo => <figure key={photo.url} className="gallery-image" data-photo={photo.id}><div className="gallery-frame"><Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} unoptimized/></div>{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>)}
+      </div>
     </div>
   </section>;
 }
 
 export async function CommunityVisit() {
-  const {texts,schedule}=await getSiteContent();
-  const contact = contactLink("Olá! Gostaria de conhecer o Templo Yūkō-Ji e saber mais sobre os horários de prática e o endereço.");
+  const {texts,schedule,entrancePhoto:entrance}=await getSiteContent();
+  const mapEmbed="https://maps.google.com/maps?q="+encodeURIComponent(texts.address)+"&output=embed&z=16";
+  const contact = contactLink(texts.visitMessage);
   return <section className="shell visit-section" id="visite" aria-labelledby="visit-heading">
     <h2 id="visit-heading" className="display section-title">{texts.visitHeading}</h2>
     <p className="visit-intro">{texts.visitIntro}</p>
@@ -49,11 +48,16 @@ export async function CommunityVisit() {
         {group.detail && <p className="weekly-detail">{group.detail}</p>}
       </article>)}
     </div>
-    <article className="visit-card visit-location">
-      <MapPin size={28} strokeWidth={1.6} aria-hidden="true"/>
-      <div><h3 className="display text-3xl">Localização</h3><address className="mt-2">{texts.address}</address></div>
-      <a className="cta" href={texts.mapUrl} target="_blank" rel="noopener noreferrer">Como chegar <ArrowUpRight size={18} aria-hidden="true"/></a>
-    </article>
-    {contact && <a href={contact} className="cta mt-6">Planejar minha visita <ArrowUpRight size={19} aria-hidden="true"/></a>}
+    <div className="visit-map-layout">
+      <div className="visit-map-copy">
+        <MapPin size={25} strokeWidth={1.6} aria-hidden="true"/>
+        <h3 className="display text-4xl">{texts.locationHeading}</h3>
+        <address>{texts.address}</address>
+        <a className="cta" href={texts.mapUrl} target="_blank" rel="noopener noreferrer">{texts.directionsButton} <ArrowUpRight size={18} aria-hidden="true"/></a>
+        {entrance && <figure className="entrance-photo"><Image src={entrance.url} alt={entrance.alt} width={entrance.width} height={entrance.height} unoptimized/><figcaption>{(entrance.caption || "Entrada do templo").replace(/ · imagem tratada$/,"")}</figcaption></figure>}
+      </div>
+      <div className="visit-map-panel"><iframe className="visit-map" src={mapEmbed} title="Mapa da localização do Templo Yūkō-Ji" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/><a className="text-link" href={texts.mapUrl} target="_blank" rel="noopener noreferrer">Abrir mapa no Google Maps <ArrowUpRight size={16}/></a></div>
+    </div>
+    {contact && <a href={contact} className="cta mt-6">{texts.visitButton} <ArrowUpRight size={19} aria-hidden="true"/></a>}
   </section>;
 }
